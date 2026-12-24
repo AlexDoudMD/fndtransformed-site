@@ -1,0 +1,74 @@
+<!--meta
+slug: episode-plan
+nav: home
+title: My episode plan: a one-page FND plan for family, work, and the ER | FND Transformed
+description: Build a one-page plan that tells the people around you what your FND episodes look like, what helps, and who to call. It saves on your own device and prints with a wallet card.
+scripts: tools
+-->
+<div class="col no-print">
+  <p class="eyebrow">Tool</p>
+  <h1>My episode plan</h1>
+  <p class="lead">One page that tells the people around you what to do when your symptoms flare. Write it on a good day. Hand it out before you need it.</p>
+  <div class="heads-up">
+    <p><strong>Go over this with your own clinician.</strong> This page only arranges your words. It does not know your health, and it cannot tell an FND episode from another medical problem. Ask your neurologist or doctor what belongs under "Call 911 if".</p>
+  </div>
+  <p class="small">What you type saves on this device only. It is never sent anywhere.</p>
+</div>
+
+<form class="card tool-form no-print" data-tool="plan" onsubmit="return false">
+  <label for="p-name">Your name</label>
+  <input type="text" id="p-name" data-keep="name" autocomplete="off">
+  <label for="p-looks">What an episode looks like for you</label>
+  <textarea id="p-looks" data-keep="looks"></textarea>
+  <label for="p-long">How long it usually lasts</label>
+  <input type="text" id="p-long" data-keep="long" autocomplete="off">
+  <label for="p-helps">What helps</label>
+  <textarea id="p-helps" data-keep="helps"></textarea>
+  <label for="p-nothelp">What does not help</label>
+  <textarea id="p-nothelp" data-keep="nothelp"></textarea>
+  <label for="p-911">Call 911 if <span class="opt">(fill this in with your clinician)</span></label>
+  <textarea id="p-911" data-keep="e911"></textarea>
+  <label for="p-contact">Person to call, and their number</label>
+  <input type="text" id="p-contact" data-keep="contact" autocomplete="off">
+  <label for="p-doc">Your clinician, and their office number</label>
+  <input type="text" id="p-doc" data-keep="doc" autocomplete="off">
+</form>
+
+<div class="col">
+  <h2 class="no-print">Your plan</h2>
+  <div class="sheet plan" data-tool-out="plan">
+    <p class="sheet-title">Episode plan for <span data-out="name">______</span></p>
+    <p>I have functional neurological disorder (FND). It is a real condition of how the nervous system works. My episodes are not on purpose.</p>
+    <h3 data-show-if="looks">What an episode looks like</h3>
+    <p data-show-if="looks"><span data-out="looks"></span></p>
+    <h3 data-show-if="long">How long it usually lasts</h3>
+    <p data-show-if="long"><span data-out="long"></span></p>
+    <h3 data-show-if="helps">What helps</h3>
+    <p data-show-if="helps"><span data-out="helps"></span></p>
+    <h3 data-show-if="nothelp">What does not help</h3>
+    <p data-show-if="nothelp"><span data-out="nothelp"></span></p>
+    <h3>Call 911 if</h3>
+    <p data-show-if="e911"><span data-out="e911"></span></p>
+    <p>If you are not sure whether this is an emergency, call 911.</p>
+    <h3 data-show-if="contact">Who to call</h3>
+    <p data-show-if="contact"><span data-out="contact"></span></p>
+    <h3 data-show-if="doc">My clinician</h3>
+    <p data-show-if="doc"><span data-out="doc"></span></p>
+  </div>
+
+  <h2 class="no-print">Wallet card</h2>
+  <p class="small no-print">Prints at the size of a bank card. Cut it out and keep it with your ID.</p>
+  <div class="sheet wallet" data-tool-out="plan">
+    <p class="sheet-title"><span data-out="name">______</span></p>
+    <p>I have functional neurological disorder (FND). My episodes are real and not on purpose.</p>
+    <p data-show-if="contact"><strong>Call:</strong> <span data-out="contact"></span></p>
+    <p data-show-if="doc"><strong>Clinician:</strong> <span data-out="doc"></span></p>
+    <p>If unsure whether it is an emergency, call 911.</p>
+  </div>
+
+  <div class="btn-row no-print">
+    <button class="btn" type="button" data-print>Print my plan and card</button>
+    <button class="btn quiet" type="button" data-clear="plan">Clear what I typed</button>
+  </div>
+  <p class="small no-print">Who should have a copy? The people you live with, one person at work or school, and your own bag or wallet.</p>
+</div>

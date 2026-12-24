@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My episode plan: a one-page FND plan for family, work, and the ER | FND Transformed</title>
+<meta name="description" content="Build a one-page plan that tells the people around you what your FND episodes look like, what helps, and who to call. It saves on your own device and prints with a wallet card.">
+<link rel="canonical" href="https://fndtransformed.org/episode-plan">
+<meta property="og:title" content="My episode plan: a one-page FND plan for family, work, and the ER | FND Transformed">
+<meta property="og:description" content="Build a one-page plan that tells the people around you what your FND episodes look like, what helps, and who to call. It saves on your own device and prints with a wallet card.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FND Transformed">
+<meta property="og:url" content="https://fndtransformed.org/episode-plan">
+<meta property="og:image" content="https://fndtransformed.org/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "My episode plan: a one-page FND plan for family, work, and the ER | FND Transformed", "description": "Build a one-page plan that tells the people around you what your FND episodes look like, what helps, and who to call. It saves on your own device and prints with a wallet card.", "url": "https://fndtransformed.org/episode-plan", "dateModified": "2026-12-24", "publisher": {"@type": "Organization", "name": "FND Transformed", "url": "https://fndtransformed.org/", "founder": {"@type": "Person", "name": "Alex Doud, MD", "jobTitle": "Neurologist", "honorificSuffix": "MD", "url": "https://fndtransformed.org/#about"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fndtransformed.org/"}, {"@type": "ListItem", "position": 2, "name": "My episode plan: a one-page FND plan for family, work, and the ER | FND Transformed", "item": "https://fndtransformed.org/episode-plan"}]}]}</script>
+<meta name="theme-color" content="#1d5c63">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{if(localStorage.getItem('fnd-calm')==='1')document.documentElement.setAttribute('data-calm','')}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page content</a><header class="site-head"><div class="in"><a class="brand" href="/">FND Transformed</a><div class="comfort"><button type="button" data-calm-toggle aria-pressed="false">Bad-day mode</button><button type="button" data-listen hidden>Listen to this page</button></div><nav aria-label="Main"><ul class="site-nav"><li><a href="/what-is-fnd" data-nav="what-is-fnd">What FND is</a></li><li><a href="/therapy" data-nav="therapy">Why therapy helps</a></li><li><a href="/find-a-counselor" data-nav="find-a-counselor">Find a counselor</a></li><li><a href="/map" data-nav="map">Counselor map</a></li><li><a href="/videos" data-nav="videos">Videos</a></li><li><a href="/join" data-nav="join">Peer group</a></li><li><a href="/clinicians" data-nav="clinicians">For clinicians</a></li></ul></nav></div></header>
+<main id="main">
+<div class="col no-print">
+  <p class="eyebrow">Tool</p>
+  <h1>My episode plan</h1>
+  <p class="lead">One page that tells the people around you what to do when your symptoms flare. Write it on a good day. Hand it out before you need it.</p>
+  <div class="heads-up">
+    <p><strong>Go over this with your own clinician.</strong> This page only arranges your words. It does not know your health, and it cannot tell an FND episode from another medical problem. Ask your neurologist or doctor what belongs under "Call 911 if".</p>
+  </div>
+  <p class="small">What you type saves on this device only. It is never sent anywhere.</p>
+</div>
+
+<form class="card tool-form no-print" data-tool="plan" onsubmit="return false">
+  <label for="p-name">Your name</label>
+  <input type="text" id="p-name" data-keep="name" autocomplete="off">
+  <label for="p-looks">What an episode looks like for you</label>
+  <textarea id="p-looks" data-keep="looks"></textarea>
+  <label for="p-long">How long it usually lasts</label>
+  <input type="text" id="p-long" data-keep="long" autocomplete="off">
+  <label for="p-helps">What helps</label>
+  <textarea id="p-helps" data-keep="helps"></textarea>
+  <label for="p-nothelp">What does not help</label>
+  <textarea id="p-nothelp" data-keep="nothelp"></textarea>
+  <label for="p-911">Call 911 if <span class="opt">(fill this in with your clinician)</span></label>
+  <textarea id="p-911" data-keep="e911"></textarea>
+  <label for="p-contact">Person to call, and their number</label>
+  <input type="text" id="p-contact" data-keep="contact" autocomplete="off">
+  <label for="p-doc">Your clinician, and their office number</label>
+  <input type="text" id="p-doc" data-keep="doc" autocomplete="off">
+</form>
+
+<div class="col">
+  <h2 id="your-plan" class="no-print">Your plan</h2>
+  <div class="sheet plan" data-tool-out="plan">
+    <p class="sheet-title">Episode plan for <span data-out="name">______</span></p>
+    <p>I have functional neurological disorder (FND). It is a real condition of how the nervous system works. My episodes are not on purpose.</p>
+    <h3 data-show-if="looks">What an episode looks like</h3>
+    <p data-show-if="looks"><span data-out="looks"></span></p>
+    <h3 data-show-if="long">How long it usually lasts</h3>
+    <p data-show-if="long"><span data-out="long"></span></p>
+    <h3 data-show-if="helps">What helps</h3>
+    <p data-show-if="helps"><span data-out="helps"></span></p>
+    <h3 data-show-if="nothelp">What does not help</h3>
+    <p data-show-if="nothelp"><span data-out="nothelp"></span></p>
+    <h3>Call 911 if</h3>
+    <p data-show-if="e911"><span data-out="e911"></span></p>
+    <p>If you are not sure whether this is an emergency, call 911.</p>
+    <h3 data-show-if="contact">Who to call</h3>
+    <p data-show-if="contact"><span data-out="contact"></span></p>
+    <h3 data-show-if="doc">My clinician</h3>
+    <p data-show-if="doc"><span data-out="doc"></span></p>
+  </div>
+
+  <h2 id="wallet-card" class="no-print">Wallet card</h2>
+  <p class="small no-print">Prints at the size of a bank card. Cut it out and keep it with your ID.</p>
+  <div class="sheet wallet" data-tool-out="plan">
+    <p class="sheet-title"><span data-out="name">______</span></p>
+    <p>I have functional neurological disorder (FND). My episodes are real and not on purpose.</p>
+    <p data-show-if="contact"><strong>Call:</strong> <span data-out="contact"></span></p>
+    <p data-show-if="doc"><strong>Clinician:</strong> <span data-out="doc"></span></p>
+    <p>If unsure whether it is an emergency, call 911.</p>
+  </div>
+
+  <div class="btn-row no-print">
+    <button class="btn" type="button" data-print>Print my plan and card</button>
+    <button class="btn quiet" type="button" data-clear="plan">Clear what I typed</button>
+  </div>
+  <p class="small no-print">Who should have a copy? The people you live with, one person at work or school, and your own bag or wallet.</p>
+</div>
+</main>
+<footer class="site-foot"><div class="in"><nav aria-label="Footer"><a href="/">Home</a><a href="/path">Your path</a><a href="/what-is-fnd">What FND is</a><a href="/therapy">Why therapy helps</a><a href="/find-a-counselor">Find a counselor</a><a href="/map">Counselor map</a><a href="/videos">Videos</a><a href="/join">Peer group</a><a href="/clinicians">For clinicians</a><a href="/explain">Explain it</a><a href="/episode-plan">Episode plan</a><a href="/my-list">My counselor list</a><a href="/privacy">Privacy</a></nav><p>This site offers general education and is not medical advice or a substitute for care from your own clinician. If you are having a medical emergency, call 911. If you are thinking about suicide or are in emotional crisis, call or text 988.</p><p>FND Transformed is an independent project by Alex Doud, MD. A listing on this site is not an endorsement.</p></div></footer>
+<script src="/assets/site.js"></script><script src="/assets/tools.js"></script>
+</body>
+</html>

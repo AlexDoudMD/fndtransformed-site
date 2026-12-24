@@ -8,9 +8,9 @@
     if (!btn) return;
     var box = document.getElementById(btn.getAttribute('data-copy'));
     if (!box) return;
-    var text = Array.prototype.map.call(box.querySelectorAll('p'), function (p) {
-      return p.innerText.trim();
-    }).join('\n\n');
+    var text = Array.prototype.filter.call(box.querySelectorAll('p'), function (p) {
+      return p.offsetParent !== null;
+    }).map(function (p) { return p.innerText.trim(); }).filter(Boolean).join('\n\n');
     var label = btn.textContent;
     function done(ok) {
       btn.textContent = ok ? 'Copied' : 'Select the text and copy it';
@@ -147,6 +147,17 @@
       resume.hidden = false;
     }
   }
+
+  // ---- Search by ZIP code: opens Psychology Today already filtered to CBT ----
+  var zipForm = document.querySelector('[data-zip]');
+  if (zipForm) zipForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = zipForm.querySelector('input'), msg = zipForm.querySelector('[data-zip-msg]');
+    var zip = (input.value || '').trim();
+    if (!/^\d{5}$/.test(zip)) { msg.textContent = 'Enter a 5-digit ZIP code.'; input.focus(); return; }
+    msg.textContent = '';
+    window.open('https://www.psychologytoday.com/us/therapists/' + zip + '?category=cognitive-behavioral-cbt', '_blank', 'noopener');
+  });
 
   // Video slots: paste a YouTube video id into data-youtube="" and the player appears.
   Array.prototype.forEach.call(document.querySelectorAll('.video[data-youtube]'), function (v) {

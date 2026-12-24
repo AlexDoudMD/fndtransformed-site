@@ -1,5 +1,16 @@
 # FND Transformed site
 
+## How publishing works now (December 24, 2026)
+
+- This repository is linked to Netlify. Anything pushed to `main` goes live at fndtransformed.org within a minute. Netlify serves the prebuilt `dist/` folder; there is no build step on Netlify.
+- To change the site: edit files in `src/`, run `python3 tools/build.py` (needs `pip install qrcode`), run `python3 tools/check2.py` (needs Playwright and Chrome), then commit `src/` and `dist/` together.
+- Work in progress lives on the `phase-1` branch and is not live until merged into `main`.
+- Fonts and the map library are hosted on the site itself. The only outside service a page calls is OpenStreetMap, for map pictures on the map page.
+- Tools (Your path, Explain it, My episode plan, My counselor list) keep what people type in the browser's localStorage. Nothing is sent to a server.
+
+Sections below that describe Netlify Drop or a CDN copy of Leaflet are out of date.
+
+
 ## What is in this folder
 
 - `dist/` is the finished site. This is the only folder Netlify needs.

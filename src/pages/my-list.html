@@ -1,0 +1,36 @@
+<!--meta
+slug: my-list
+nav: find-a-counselor
+title: My counselor list: keep track of who you contacted | FND Transformed
+description: A private checklist for your counselor search. Record who you called or emailed and what they said. It saves on your own device and is never sent anywhere.
+scripts: tools
+-->
+<div class="col no-print">
+  <p class="eyebrow">Tool</p>
+  <h1>My counselor list</h1>
+  <p class="lead">Finding a counselor usually takes several tries. Keep track here, so a "no" just means moving to the next name.</p>
+  <p class="small">This list saves on this device only. It is never sent anywhere. <a href="/privacy">How that works</a>.</p>
+</div>
+
+<form class="card tool-form no-print" data-tracker-form>
+  <label for="t-name">Counselor or practice</label>
+  <input type="text" id="t-name" autocomplete="off" required>
+  <label for="t-how">How did you reach out?</label>
+  <select id="t-how"><option>Called</option><option>Emailed</option><option>Online form</option></select>
+  <button class="btn" type="submit">Add to my list</button>
+</form>
+
+<div class="col">
+  <p class="path-status" data-tracker-status aria-live="polite"></p>
+  <p data-tracker-empty>Nothing here yet. Add the first one you contact. Need names? <a href="/find-a-counselor">Start the search</a> or <a href="/map">open the map</a>.</p>
+</div>
+<ul class="plist tracker" data-tracker-list></ul>
+
+<div class="col no-print">
+  <div class="btn-row">
+    <button class="btn quiet" type="button" data-print hidden data-tracker-has>Print my list</button>
+    <button class="btn quiet" type="button" data-tracker-clear hidden data-tracker-has>Clear my list</button>
+  </div>
+  <h2>When you call or write</h2>
+  <p>Ask the two questions first: do you take my insurance, and are you taking new clients? <a href="/find-a-counselor#the-two-questions">Get the script</a>.</p>
+</div>

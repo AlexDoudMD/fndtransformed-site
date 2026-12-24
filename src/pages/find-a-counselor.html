@@ -33,6 +33,12 @@ description: Step by step: use Psychology Today to find a counselor in Washingto
         <li><a href="https://www.psychologytoday.com/us/therapists/wa/moses-lake?category=cognitive-behavioral-cbt" rel="noopener">Moses Lake</a></li>
         <li><a href="https://www.psychologytoday.com/us/therapists/wa/pullman?category=cognitive-behavioral-cbt" rel="noopener">Pullman</a></li>
       </ul>
+  <form class="zip" data-zip novalidate>
+    <label for="zip">Somewhere else in the US? Enter your ZIP code</label>
+    <div class="zip-row"><input type="text" id="zip" inputmode="numeric" autocomplete="postal-code"maxlength="5"> <button class="btn" type="submit">Search</button></div>
+    <p class="small" data-zip-msg aria-live="polite"></p>
+    <p class="small">Opens Psychology Today in a new tab, already filtered to CBT. Then add your insurance with their filter.</p>
+  </form>
       Somewhere else? Go to <a href="https://www.psychologytoday.com/us/therapists" rel="noopener">psychologytoday.com/us/therapists</a> and type your ZIP code or city.</li>
     <li><strong>Add your insurance.</strong> Open the filters, find Insurance, and choose your plan. If you have Apple Health, choose Medicaid.</li>
     <li><strong>Check the CBT filter.</strong> If you used a link above, it is already on. If you started from scratch, open Types of Therapy and choose Cognitive Behavioral (CBT).</li>
@@ -74,6 +80,8 @@ description: Step by step: use Psychology Today to find a counselor in Washingto
     <li>Is the counselor I am interested in actually taking new clients?</li>
   </ol>
   <p>The person who answers may be a receptionist, or a booking service that will try to place you with whoever is free. Politely hold your ground: the longer intake can wait until these two questions are answered. If either answer is no, thank them and move on.</p>
+
+  <p>Keep track of who you contact with <a href="/my-list">My counselor list</a>.</p>
 
   <h3>If you call</h3>
   <div class="script" id="script-call">

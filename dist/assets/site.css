@@ -1,3 +1,9 @@
+/*fonts*/
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/fraunces-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: italic; font-weight: 400; font-display: swap; src: url(/assets/fonts/atkinson-hyperlegible-next-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 700; font-display: swap; src: url(/assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2"); }
+/*endfonts*/
 /* FND Transformed. Layout idea: one calm reading column; a numbered path carries people from diagnosis to a first appointment. */
 :root {
   --paper: #f2f6f5; --surface: #ffffff; --tint: #e1edeb;
@@ -227,3 +233,47 @@ th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.75rem 0.55rem
 .resume { margin-top: 1.5rem; }
 
 .listen-hint { flex-basis: 100%; margin: 0; text-align: right; font-size: 0.95rem; color: var(--muted); }
+
+.practice .unconf { font-size: 0.9rem; color: var(--muted); margin: 0.55rem 0 0; }
+
+/* Tools: fill-in forms, printable sheets */
+.opt { font-weight: 400; color: var(--muted); }
+fieldset.pick { border: 0; padding: 0; margin: 0; }
+fieldset.pick legend { font-weight: 700; padding: 0; }
+.tool-form { max-width: var(--measure); }
+.tool-form .btn { margin-top: 1.25rem; }
+.sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem 1.4rem; margin: 1rem 0 1.5rem; max-width: var(--measure); overflow-wrap: anywhere; }
+.sheet.script { border: 1px dashed var(--accent); }
+.sheet h3 { font-family: var(--body); font-size: 0.95rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 1.2rem 0 0.2rem; }
+.sheet p { margin: 0 0 0.7rem; white-space: pre-line; }
+.sheet-title { font-family: var(--display); font-weight: 600; font-size: 1.5rem; line-height: 1.2; }
+.wallet { max-width: 21rem; font-size: 0.95rem; line-height: 1.4; }
+.wallet .sheet-title { font-size: 1.15rem; }
+.wallet p { margin-bottom: 0.4rem; }
+.tracker { max-width: 46rem; }
+.tracker select { margin-top: 0.3rem; }
+.print-only { display: none; }
+.zip { margin: 1rem 0 1.5rem; }
+.zip label { margin-top: 0; }
+.zip-row { display: flex; gap: 0.6rem; align-items: stretch; margin-top: 0.4rem; }
+.zip-row input { max-width: 9rem; margin: 0; }
+.handout { max-width: 42rem; }
+.handout-lead { font-size: 1.25rem; }
+.handout-row { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; margin: 1rem 0; }
+.handout .qr { width: 9.5rem; flex: none; }
+.handout .qr svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.handout-url { font-family: var(--display); font-weight: 600; font-size: 1.5rem; }
+.handout-foot { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 0.7rem; margin-top: 1rem; }
+@media print {
+  .no-print, .comfort, .skip { display: none !important; }
+  .print-only { display: block; }
+  main { padding: 0; max-width: none; }
+  .sheet { border: 1px solid #000; max-width: none; break-inside: avoid; color: #000; background: #fff; }
+  .sheet h3, .handout-foot { color: #000; }
+  .wallet { width: 3.375in; min-height: 2.125in; max-width: 3.375in; font-size: 8.5pt; padding: 0.12in 0.15in; margin-top: 0.4in; }
+  .wallet .sheet-title { font-size: 11pt; }
+  .handout { border: 0; font-size: 14pt; }
+  .handout .qr { width: 2.2in; }
+}
+
+main p a, main li a { overflow-wrap: anywhere; }

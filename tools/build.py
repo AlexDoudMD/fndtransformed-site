@@ -20,12 +20,14 @@ NAV = [("what-is-fnd", "What FND is"), ("therapy", "Why therapy helps"),
 CALM_BOOT = "<script>try{if(localStorage.getItem('fnd-calm')==='1')document.documentElement.setAttribute('data-calm','')}catch(e){}</script>"
 BYLINE = {"what-is-fnd", "therapy", "find-a-counselor"}
 UPDATED, UPDATED_TEXT = "2026-12-24", "December 2026"
-ORDER = ["index", "path", "what-is-fnd", "therapy", "find-a-counselor", "map", "videos",
+ORDER = ["index", "path", "what-is-fnd", "explain", "episode-plan", "therapy", "find-a-counselor", "my-list",
+         "map", "videos", "handout", "privacy",
          "join", "thanks", "clinicians", "listing-thanks", "404"]
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
+PREVIEW_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400'
          '&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">')
+FONTS = ('<link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>')
 FOOT_TEXT = ("This site offers general education and is not medical advice or a substitute for care from your own "
              "clinician. If you are having a medical emergency, call 911. If you are thinking about suicide or are "
              "in emotional crisis, call or text 988.")
@@ -63,9 +65,23 @@ def load_pages():
         if meta["slug"] == "map":
             body = body.replace('<ul class="plist" id="p-list"></ul>',
                                 '<ul class="plist" id="p-list">' + static_practices() + '</ul>')
+        body = re.sub(r"<!--qr:(.*?)-->", lambda m: qr_svg(m.group(1)), body)
         meta["body"] = body
         pages[meta["slug"]] = meta
     return pages
+
+
+def qr_svg(url):
+    """QR code as inline SVG, drawn at build time so the page calls no outside service."""
+    import qrcode
+    q = qrcode.QRCode(border=2, error_correction=qrcode.constants.ERROR_CORRECT_M)
+    q.add_data(url)
+    q.make()
+    m = q.get_matrix()
+    n = len(m)
+    d = "".join(f"M{x} {y}h1v1h-1z" for y, row in enumerate(m) for x, on in enumerate(row) if on)
+    return (f'<svg viewBox="0 0 {n} {n}" role="img" aria-label="QR code for {html.escape(url)}" '
+            f'shape-rendering="crispEdges"><rect width="{n}" height="{n}" fill="#fff"/><path d="{d}" fill="#000"/></svg>')
 
 
 def static_practices():
@@ -78,7 +94,8 @@ def static_practices():
         cbt = "Says it offers CBT" if r["cbt"] == "stated" else "CBT not confirmed"
         out.append(f'<li><article class="practice"><h3>{e(r["name"])}</h3>'
                    f'<p class="where">{e(r["address"] or r["city"])} \u00b7 {e(r["kind"])}</p>'
-                   f'<p class="pnote">{e(cbt)}. {e(" \u00b7 ".join(bits))}</p></article></li>')
+                   f'<p class="pnote">{e(cbt)}. {e(" \u00b7 ".join(bits))}</p>'
+                   f'<p class="unconf">Not yet confirmed by this practice.</p></article></li>')
     return "".join(out)
 
 
@@ -145,7 +162,9 @@ def header(current, href):
 def footer(href):
     links = "".join(f'<a href="{href(s)}">{label}</a>' for s, label in NAV)
     return (f'<footer class="site-foot"><div class="in"><nav aria-label="Footer">'
-            f'<a href="{href("index")}">Home</a><a href="{href("path")}">Your path</a>{links}</nav><p>{FOOT_TEXT}</p>'
+            f'<a href="{href("index")}">Home</a><a href="{href("path")}">Your path</a>{links}'
+            f'<a href="{href("explain")}">Explain it</a><a href="{href("episode-plan")}">Episode plan</a>'
+            f'<a href="{href("my-list")}">My counselor list</a><a href="{href("privacy")}">Privacy</a></nav><p>{FOOT_TEXT}</p>'
             f'<p>FND Transformed is an independent project by Alex Doud, MD. '
             f'A listing on this site is not an endorsement.</p></div></footer>')
 
@@ -154,8 +173,14 @@ def build_dist(pages):
     if DIST.exists():
         shutil.rmtree(DIST)
     (DIST / "assets").mkdir(parents=True)
-    for name in ("site.css", "site.js", "map.js", "counselors.json", "wa-counties.json"):
+    for name in ("site.css", "site.js", "map.js", "tools.js", "counselors.json", "wa-counties.json"):
         shutil.copy(SRC / "assets" / name, DIST / "assets" / name)
+    shutil.copytree(SRC / "assets" / "fonts", DIST / "assets" / "fonts")
+    vend = DIST / "assets" / "vendor" / "leaflet"
+    vend.mkdir(parents=True)
+    for name in ("leaflet.js", "leaflet.css"):
+        shutil.copy(LEAFLET / name, vend / name)
+    shutil.copytree(LEAFLET / "images", vend / "images")
     (DIST / "favicon.svg").write_text(FAVICON)
 
     def href(slug):
@@ -164,9 +189,11 @@ def build_dist(pages):
     for slug, p in pages.items():
         extra_head = extra_body = ""
         if p.get("scripts") == "map":
-            cdn = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/"
+            cdn = "/assets/vendor/leaflet/"
             extra_head = f'<link rel="stylesheet" href="{cdn}leaflet.css">'
             extra_body = f'<script src="{cdn}leaflet.js"></script><script src="/assets/map.js"></script>'
+        if p.get("scripts") == "tools":
+            extra_body = '<script src="/assets/tools.js"></script>'
         robots = f'<meta name="robots" content="{p["robots"]}">' if p.get("robots") else ""
         canon = "" if p.get("robots") else f'<link rel="canonical" href="{SITE}{href(slug)}">'
         doc = f"""<!DOCTYPE html>
@@ -280,9 +307,9 @@ def build_preview(pages):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FND Transformed site preview</title>
 <meta name="claude:search" content="Preview of the redesigned FND Transformed website for people with functional neurological disorder. Pages explain the diagnosis, why CBT helps, and how to find a counselor, with a filterable counselor map of Eastern Washington, a clinicians page, videos, and the peer support group sign-up. Calm teal reading layout.">
-{FONTS}
+{PREVIEW_FONTS}
 <style>
-{(SRC / "assets" / "site.css").read_text()}
+{re.sub(r"/\*fonts\*/.*?/\*endfonts\*/", "", (SRC / "assets" / "site.css").read_text(), flags=re.S)}
 {leaflet_css}
 </style>
 </head>
@@ -296,6 +323,7 @@ def build_preview(pages):
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>{(SRC / "assets" / "site.js").read_text()}</script>
 <script>{(SRC / "assets" / "map.js").read_text()}</script>
+<script>{(SRC / "assets" / "tools.js").read_text()}</script>
 <script>{ROUTER}</script>
 {HOT}
 </body>
