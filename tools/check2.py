@@ -43,13 +43,13 @@ async def main():
                 # explain
                 await pg.goto(U+'explain')
                 await pg.fill('#e-them','Dana'); await pg.fill('#e-me','Sam'); await pg.fill('#e-help','A quiet desk.\nShort breaks.')
-                await pg.check('input[value=work]')
-                txt=await pg.inner_text('#letter'); r['letter work']=[('Dear Dana' in txt), ('do my job well: A quiet desk.' in txt), ('Believing me' not in txt), ('For me, it looks like' not in txt), txt.strip().endswith('Copy this letter')]
+                txt=await pg.inner_text('#letter'); r['letter']=[('Dear Dana' in txt), ('What helps me most from you: A quiet desk.' in txt), ('Believing me' in txt), ('job' not in txt and 'clinician for a note' not in txt), ('For me, it looks like' not in txt)]
                 await pg.context.grant_permissions(['clipboard-read','clipboard-write'])
                 await pg.locator('[data-copy=letter]').click(); await pg.wait_for_timeout(200)
-                clip=await pg.evaluate('navigator.clipboard.readText()'); r['clipboard']=[len(clip), 'Believing' in clip, 'keep up with my work' in clip, clip[:40]]
-                await pg.reload(); r['letter persists']=[await pg.input_value('#e-them'), await pg.is_checked('input[value=work]'), 'Dear Dana' in await pg.inner_text('#letter')]
-                await pg.locator('[data-clear=explain]').click(); r['letter cleared']=[await pg.input_value('#e-them'), 'Dear ______' in await pg.inner_text('#letter'), await pg.is_checked('input[value=family]'), 'Believing me' in await pg.inner_text('#letter')]
+                clip=await pg.evaluate('navigator.clipboard.readText()'); r['clipboard']=[len(clip), 'Believing' in clip, clip[:30]]
+                await pg.reload(); r['letter persists']=[await pg.input_value('#e-them'), 'Dear Dana' in await pg.inner_text('#letter')]
+                await pg.evaluate("localStorage.setItem('fnd-explain', JSON.stringify({aud:'work',them:'Old'}))"); await pg.reload(); r['old saved work choice still shows family letter']='Believing me' in await pg.inner_text('#letter')
+                await pg.locator('[data-clear=explain]').click(); r['letter cleared']=[await pg.input_value('#e-them'), 'Dear ______' in await pg.inner_text('#letter')]
                 # plan
                 await pg.goto(U+'episode-plan'); t0=await pg.inner_text('.plan')
                 r['plan empty']=['What helps' not in t0.replace('WHAT HELPS','What helps') , 'call 911' in t0]
