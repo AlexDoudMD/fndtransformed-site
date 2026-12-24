@@ -49,6 +49,7 @@
   if (listenBtn && synth && window.SpeechSynthesisUtterance) {
     var speaking = false, queue = [], current = null, started = false, hintTimer = null;
     var SEL = 'h1,h2,h3,p,li,label';
+    var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     var hint = document.createElement('p');
     hint.className = 'listen-hint';
     hint.setAttribute('role', 'status');
@@ -62,6 +63,7 @@
       synth.cancel();
       listenBtn.textContent = 'Listen to this page';
       listenBtn.setAttribute('aria-pressed', 'false');
+      hint.hidden = true;
     }
     function next() {
       if (!speaking) return;
@@ -71,7 +73,7 @@
       current = u;                              // keep a reference, or some browsers drop it mid-sentence
       u.rate = 0.95;
       u.lang = 'en-US';
-      u.onstart = function () { started = true; hint.hidden = true; };
+      u.onstart = function () { started = true; if (!IOS) hint.hidden = true; };
       u.onend = function () { if (current === u) next(); };
       u.onerror = function () { if (current === u && speaking) next(); };
       synth.speak(u);
@@ -87,7 +89,9 @@
       if (synth.speaking || synth.pending) synth.cancel();
       try { synth.resume(); } catch (e) {}
       speaking = true; started = false;
-      hint.hidden = true;
+      // iPhones and iPads mute this voice in Silent Mode and give the page no way to tell, so always say so there.
+      hint.textContent = 'On iPhone or iPad, turn off Silent Mode to hear this.';
+      hint.hidden = !IOS;
       listenBtn.textContent = 'Stop listening';
       listenBtn.setAttribute('aria-pressed', 'true');
       next();
