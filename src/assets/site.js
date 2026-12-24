@@ -47,19 +47,33 @@
   var listenBtn = document.querySelector('[data-listen]');
   var synth = window.speechSynthesis;
   if (listenBtn && synth && window.SpeechSynthesisUtterance) {
-    var speaking = false, queue = [];
+    var speaking = false, queue = [], current = null, started = false, hintTimer = null;
     var SEL = 'h1,h2,h3,p,li,label';
+    var hint = document.createElement('p');
+    hint.className = 'listen-hint';
+    hint.setAttribute('role', 'status');
+    hint.hidden = true;
+    listenBtn.parentNode.appendChild(hint);
     listenBtn.hidden = false;
-    function stop() { speaking = false; queue = []; synth.cancel(); listenBtn.textContent = 'Listen to this page'; listenBtn.setAttribute('aria-pressed', 'false'); }
+    try { synth.getVoices(); } catch (e) {}   // some phones only load voices after the first ask
+    function stop() {
+      speaking = false; queue = []; current = null;
+      clearTimeout(hintTimer);
+      synth.cancel();
+      listenBtn.textContent = 'Listen to this page';
+      listenBtn.setAttribute('aria-pressed', 'false');
+    }
     function next() {
       if (!speaking) return;
       var text = queue.shift();
       if (text === undefined) { stop(); return; }
       var u = new SpeechSynthesisUtterance(text);
+      current = u;                              // keep a reference, or some browsers drop it mid-sentence
       u.rate = 0.95;
       u.lang = 'en-US';
-      u.onend = next;
-      u.onerror = function () { if (speaking) next(); };
+      u.onstart = function () { started = true; hint.hidden = true; };
+      u.onend = function () { if (current === u) next(); };
+      u.onerror = function () { if (current === u && speaking) next(); };
       synth.speak(u);
     }
     listenBtn.addEventListener('click', function () {
@@ -69,11 +83,21 @@
         return el.offsetParent !== null && !el.querySelector(SEL) && !el.closest('.leaflet-container, .sources, [aria-hidden="true"]');
       }).map(function (el) { return el.textContent.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
       if (!queue.length) return;
-      synth.cancel();
-      speaking = true;
+      // Only clear the voice if it is busy: on iPhones, cancel() right before speak() silences the new speech.
+      if (synth.speaking || synth.pending) synth.cancel();
+      try { synth.resume(); } catch (e) {}
+      speaking = true; started = false;
+      hint.hidden = true;
       listenBtn.textContent = 'Stop listening';
       listenBtn.setAttribute('aria-pressed', 'true');
       next();
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(function () {
+        if (speaking && !started) {
+          hint.textContent = 'No sound? Turn off silent mode and turn the volume up. If it stays quiet, open this page in Safari or Chrome.';
+          hint.hidden = false;
+        }
+      }, 2500);
     });
     window.addEventListener('pagehide', function () { synth.cancel(); });
     window.addEventListener('hashchange', function () { if (speaking) stop(); });
