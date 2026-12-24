@@ -107,6 +107,35 @@
     window.addEventListener('hashchange', function () { if (speaking) stop(); });
   }
 
+  // ---- Checklists (for example the residents' modules): ticks saved on this device ----
+  Array.prototype.forEach.call(document.querySelectorAll('[data-checklist]'), function (box) {
+    var key = 'fnd-check-' + box.getAttribute('data-checklist');
+    var boxes = box.querySelectorAll('[data-check]');
+    var statusEl = document.querySelector('[data-checklist-status]'), doneEl = document.querySelector('[data-checklist-done]'), resetBtn = document.querySelector('[data-checklist-reset]');
+    function ticked() { try { var a = JSON.parse(get(key) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+    function paint() {
+      var d = ticked(), n = 0;
+      Array.prototype.forEach.call(boxes, function (c) { c.checked = d.indexOf(c.getAttribute('data-check')) > -1; if (c.checked) n++; });
+      Array.prototype.forEach.call(box.querySelectorAll('.module'), function (m) {
+        var all = m.querySelectorAll('[data-check]'), on = m.querySelectorAll('[data-check]:checked');
+        m.classList.toggle('done', all.length > 0 && all.length === on.length);
+      });
+      if (statusEl) statusEl.textContent = n ? n + ' of ' + boxes.length + ' objectives done.' : '';
+      if (doneEl) doneEl.hidden = n !== boxes.length;
+      if (resetBtn) resetBtn.hidden = !n;
+    }
+    box.addEventListener('change', function (e) {
+      if (!e.target.getAttribute || !e.target.getAttribute('data-check')) return;
+      var id = e.target.getAttribute('data-check'), d = ticked(), i = d.indexOf(id);
+      if (e.target.checked && i < 0) d.push(id);
+      if (!e.target.checked && i > -1) d.splice(i, 1);
+      set(key, JSON.stringify(d));
+      paint();
+    });
+    if (resetBtn) resetBtn.addEventListener('click', function () { set(key, '[]'); paint(); });
+    paint();
+  });
+
   // ---- Your path: ticks saved on this device ----
   var STEPS = ['understand', 'tell', 'shortlist', 'contact', 'book'];
   function doneSteps() { try { var a = JSON.parse(get('fnd-path') || '[]'); return STEPS.filter(function (s) { return a.indexOf(s) > -1; }); } catch (e) { return []; } }

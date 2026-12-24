@@ -280,3 +280,11 @@ main p a, main li a { overflow-wrap: anywhere; }
 
 .form-privacy { margin: 1.5rem 0 0; }
 .form-privacy + button[type=submit] { margin-top: 0.9rem; }
+
+/* Residents' modules */
+.modules { display: grid; gap: 1.25rem; max-width: 46rem; }
+.module h2 { margin: 0 0 0.3rem; font-size: 1.35rem; }
+.module .tick { display: flex; align-items: flex-start; margin-top: 0.6rem; font-weight: 400; }
+.module .tick input { flex: none; margin-top: 0.2rem; }
+.module.done { border-color: var(--accent); }
+.module.done h2::after { content: " \2713"; color: var(--accent); }
