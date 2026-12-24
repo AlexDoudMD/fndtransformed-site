@@ -1,0 +1,60 @@
+<!--meta
+slug: map
+nav: map
+title: FND counselor map: CBT therapists in Spokane and Eastern Washington
+description: Counseling practices in Spokane, Tri-Cities, Yakima, Wenatchee, Pullman, Walla Walla and Ellensburg, with what each says about CBT and which insurance directories list it.
+scripts: map
+-->
+<div class="col">
+  <h1>Counselor map</h1>
+  <p class="lead">Counseling practices across Eastern Washington, from Spokane to Yakima. Use it as a starting list, then call to confirm.</p>
+  <div class="heads-up">
+    <p><strong>Read this first.</strong> This list was put together in <span data-meta="compiled">November 2026</span> from each practice's own website and from insurance company directories. Being listed is not a recommendation, and these practices have not confirmed their details with us. Openings and insurance change often. Always ask <a href="/find-a-counselor#the-two-questions">the two questions</a> when you call.</p>
+  </div>
+</div>
+
+<form class="card filters" id="map-filters" aria-label="Filter the list" onsubmit="return false">
+  <label for="f-region">Area
+    <select id="f-region"><option value="">All of Eastern Washington</option></select>
+  </label>
+  <label for="f-ins">Listed in this insurance directory
+    <select id="f-ins">
+      <option value="">Any</option>
+      <option value="regence">Regence (BlueCard PPO)</option>
+      <option value="molina">Molina (Apple Health)</option>
+      <option value="chpw">Community Health Plan of WA (Apple Health)</option>
+      <option value="kaiser">Kaiser Permanente WA (Core)</option>
+    </select>
+  </label>
+  <label class="check" for="f-cbt"><input type="checkbox" id="f-cbt"> <span>Says it offers CBT</span></label>
+  <label class="check" for="f-new"><input type="checkbox" id="f-new"> <span>Says it is taking new clients</span></label>
+</form>
+
+<div class="map-wrap">
+  <div class="map-side">
+    <div id="map-canvas" role="region" aria-label="Map of counseling practices"></div>
+    <ul class="legend">
+      <li><span class="pin"></span> Says it offers CBT</li>
+      <li><span class="pin unc"></span> CBT not confirmed</li>
+    </ul>
+    <p class="small" id="map-fallback" hidden>The map could not load. The full list is below.</p>
+  </div>
+  <div>
+    <p class="count" id="p-count" aria-live="polite"></p>
+    <ul class="plist" id="p-list"></ul>
+    <noscript><p>This list needs JavaScript. If you cannot turn it on, use the <a href="/find-a-counselor">step-by-step search</a> instead.</p></noscript>
+  </div>
+</div>
+
+<div class="col">
+  <h2>How to read a listing</h2>
+  <ul>
+    <li><strong>Says it offers CBT</strong> means the practice names CBT on its own website or directory profile. <strong>CBT not confirmed</strong> means we could not find it stated. Many of those practices still offer it, so ask.</li>
+    <li><strong>Insurance directory</strong> tags mean the insurer's own online directory listed the practice when we checked on <span data-meta="insurersChecked">November 28 and 29, 2026</span>. We checked four plans. A missing tag does not mean the practice refuses that plan, and a tag does not promise your specific plan is covered.</li>
+    <li><strong>Taking new clients</strong> comes from the practice's own website on the day we looked.</li>
+    <li>A few practices have no pin because they are telehealth-only or do not publish an office address.</li>
+  </ul>
+
+  <h2>Is your practice on this map?</h2>
+  <p>If you would like your listing corrected, expanded, or removed, or you would like to be added, use the short form on the <a href="/clinicians#get-listed">clinicians page</a>. Changes are free and are made by hand.</p>
+</div>

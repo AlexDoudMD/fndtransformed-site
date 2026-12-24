@@ -1,0 +1,122 @@
+<!--meta
+slug: clinicians
+nav: clinicians
+title: FND for therapists and referring clinicians | FND Transformed
+description: For therapists seeing a client with functional neurological disorder and for referring providers: what helps, where to learn more, and how to be listed on the counselor map.
+-->
+<div class="col">
+  <h1>For clinicians</h1>
+  <p class="lead">Two groups tend to land here: providers who have just made or received an FND diagnosis, and therapists who have just had a call from someone with FND. This page is for both.</p>
+
+  <h2>If you are a therapist and a new client has FND</h2>
+  <p>You do not need prior FND experience to help. The people sent here have a diagnosis from a neurologist and a recommendation for skills-based therapy. What they need from you is what you already do.</p>
+  <h3>What FND is, in one paragraph</h3>
+  <p>Functional neurological disorder is a disorder of nervous system function without structural damage. Symptoms include functional (dissociative) seizures, weakness, tremor, gait and speech problems, and sensory changes. They are involuntary and genuinely experienced. The diagnosis is made by a neurologist from positive exam findings. It is not a diagnosis of exclusion, and a psychological stressor is no longer required to make it.</p>
+  <h3>What tends to help</h3>
+  <ul>
+    <li><strong>Take the diagnosis as settled.</strong> Clients often arrive expecting to be doubted. Agreement with the neurologist's diagnosis is itself therapeutic.</li>
+    <li><strong>Work on the present first.</strong> Map the pattern around symptoms, identify early warning signs, and build grounding and attention-shifting skills. Trauma work, when it is relevant, goes better after stabilization.</li>
+    <li><strong>Treat what travels with it.</strong> Anxiety, panic, depression, PTSD, insomnia, and avoidance are common and are standard CBT targets.</li>
+    <li><strong>Do not require a cause.</strong> Many clients have no identifiable trigger. Pressing for one can feel like blame.</li>
+    <li><strong>Plan for episodes in session.</strong> For a functional seizure: stay calm, keep the person safe from injury, speak in a steady voice, and wait. Ask the client ahead of time what their neurologist has told them to do during an episode, and follow that plan.</li>
+  </ul>
+  <h3>Structured materials</h3>
+  <ul>
+    <li><em>Taking Control of Your Seizures</em> (Reiter, Andrews, Reiter and LaFrance; Oxford University Press) is a patient workbook with a matching therapist guide. It was the basis for the CBT-informed therapy in the 2014 JAMA Psychiatry trial, which used 12 weekly sessions.</li>
+    <li><em>Overcoming Functional Neurological Symptoms: A Five Areas Approach</em> (Williams and colleagues) is a CBT self-help book suited to guided use.</li>
+    <li><a href="https://neurosymptoms.org/en/" rel="noopener">neurosymptoms.org</a> is a patient guide written by a neurologist, with pages for each symptom type. It is useful shared reading.</li>
+    <li>The <a href="https://www.fndsociety.org/" rel="noopener">Functional Neurological Disorder Society</a> offers professional education and a resource library.</li>
+  </ul>
+
+  <h2>If you are a referring provider</h2>
+  <h3>What to hand your patient</h3>
+  <ul>
+    <li><a href="/what-is-fnd">What FND is</a>, a plain-language explanation</li>
+    <li><a href="/find-a-counselor">Find a counselor</a>, the step-by-step search with a call script</li>
+    <li><a href="/join">The peer support group</a>, monthly on Zoom, free, open to patients, family, and clinicians</li>
+  </ul>
+  <h3>Delivering the diagnosis</h3>
+  <p>How the diagnosis is explained shapes whether people engage with treatment. The approach with the best support in the literature:</p>
+  <ul>
+    <li>Name it. Say "functional neurological disorder," and say that it is common and treatable.</li>
+    <li>Explain it from the positive findings. Show the patient their Hoover's sign or tremor entrainment where you can, and explain what it demonstrates.</li>
+    <li>Do not explain it from normal tests alone, and do not frame it as a medical mystery.</li>
+    <li>Do not open with stress. Risk factors are worth discussing, after the mechanism and never as the whole story.</li>
+    <li>Say plainly that you believe the symptoms are real and involuntary.</li>
+    <li>Give a next step in writing. That is what this site is for.</li>
+  </ul>
+  <p>You are welcome to attend the peer group yourself.</p>
+
+  <h2 id="get-listed">Counselor map: get listed, corrected, or removed</h2>
+  <p>The <a href="/map">counselor map</a> began as a list compiled from public websites and insurer directories. If you see your practice there, this form lets you correct it, add detail, or take it down. If you are not there and would like to be, the same form adds you.</p>
+  <p>Listings are free. You do not need FND experience to be listed. The form asks about your comfort level so patients see an honest picture. It collects nothing about patients.</p>
+</div>
+
+<form class="card col" name="clinician-listing" method="POST" action="/listing-thanks" data-netlify="true" netlify-honeypot="website" id="listing-form">
+  <input type="hidden" name="form-name" value="clinician-listing">
+  <input type="hidden" name="subject" value="FND counselor map listing request">
+  <p class="hp"><label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+
+  <label for="l-request">What would you like to do?
+    <select id="l-request" name="request" required>
+      <option value="">Choose one</option>
+      <option>Add my practice to the map</option>
+      <option>Correct or update my listing</option>
+      <option>Remove my listing</option>
+    </select>
+  </label>
+  <label for="l-name">Your name as you want it listed
+    <input id="l-name" name="listed-name" type="text" autocomplete="name" required></label>
+  <label for="l-cred">Credentials and license type
+    <span class="hint">For example LMHC, LICSW, PhD.</span>
+    <input id="l-cred" name="credentials" type="text"></label>
+  <label for="l-practice">Practice name
+    <input id="l-practice" name="practice" type="text" autocomplete="organization" required></label>
+  <label for="l-address">Office address to show as your pin
+    <span class="hint">Leave blank if you are telehealth-only.</span>
+    <input id="l-address" name="office-address" type="text" autocomplete="street-address"></label>
+  <label for="l-link">Link patients should use to reach you
+    <span class="hint">Your website or your Psychology Today profile.</span>
+    <input id="l-link" name="contact-link" type="url" placeholder="https://"></label>
+  <label for="l-tele">Do you offer telehealth to patients in Washington?
+    <select id="l-tele" name="telehealth"><option value="">Choose one</option><option>Yes</option><option>No</option></select></label>
+  <label for="l-new">Are you taking new clients right now?
+    <select id="l-new" name="new-clients"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Waitlist</option></select></label>
+  <label for="l-ins">Insurance accepted, or private pay only
+    <textarea id="l-ins" name="insurance"></textarea></label>
+  <label for="l-exp">Your experience with FND
+    <select id="l-exp" name="fnd-experience">
+      <option value="">Choose one</option>
+      <option>I regularly see clients with FND</option>
+      <option>I have seen a few</option>
+      <option>None yet, but I am open to it</option>
+    </select></label>
+  <fieldset>
+    <legend>Approaches you use</legend>
+    <label class="check" for="l-cbt"><input id="l-cbt" type="checkbox" name="approach-cbt" value="yes"> <span>CBT</span></label>
+    <label class="check" for="l-dbt"><input id="l-dbt" type="checkbox" name="approach-dbt" value="yes"> <span>DBT</span></label>
+    <label class="check" for="l-act"><input id="l-act" type="checkbox" name="approach-act" value="yes"> <span>ACT</span></label>
+    <label class="check" for="l-som"><input id="l-som" type="checkbox" name="approach-somatic" value="yes"> <span>Somatic approaches</span></label>
+  </fieldset>
+  <label for="l-other">Other approaches
+    <input id="l-other" name="approach-other" type="text"></label>
+  <label for="l-email">Best email for listing updates
+    <span class="hint">Not shown on the map.</span>
+    <input id="l-email" name="email" type="email" autocomplete="email" required></label>
+  <label class="check" for="l-train"><input id="l-train" type="checkbox" name="training-interest" value="yes"> <span>I would like to hear about FND training for therapists.</span></label>
+  <label class="check" for="l-agree"><input id="l-agree" type="checkbox" name="agree-listing" value="yes" required>
+    <span>I agree to be listed on fndtransformed.org with the details above, or to have my listing changed or removed as requested, and I understand I can ask for changes at any time.</span></label>
+  <button class="btn" type="submit">Send my request</button>
+</form>
+
+<div class="col">
+  <div class="sources">
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9107510">Functional neurological disorder: new subtypes and shared mechanisms</a>, Hallett and colleagues, Lancet Neurology, 2022</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7293766">Current concepts in diagnosis and treatment of functional neurological disorders</a>, Espay and colleagues, JAMA Neurology, 2018</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/24989152/">Multicenter pilot treatment trial for psychogenic nonepileptic seizures</a>, LaFrance and colleagues, JAMA Psychiatry, 2014</li>
+      <li><a href="https://www.fndsociety.org/members/fnds-resource-library/patient-facing-resources">Patient-facing resources</a>, Functional Neurological Disorder Society</li>
+    </ul>
+  </div>
+</div>

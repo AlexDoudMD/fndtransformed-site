@@ -1,0 +1,3 @@
+# Netlify serves the prebuilt site in dist/. Rebuild with: python3 tools/build.py
+[build]
+  publish = "dist"
