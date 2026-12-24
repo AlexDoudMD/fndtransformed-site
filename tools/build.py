@@ -20,8 +20,8 @@ NAV = [("what-is-fnd", "What FND is"), ("therapy", "Why therapy helps"),
 CALM_BOOT = "<script>try{if(localStorage.getItem('fnd-calm')==='1')document.documentElement.setAttribute('data-calm','')}catch(e){}</script>"
 BYLINE = {"what-is-fnd", "therapy", "find-a-counselor"}
 UPDATED, UPDATED_TEXT = "2026-12-24", "December 2026"
-ORDER = ["index", "path", "what-is-fnd", "explain", "episode-plan", "therapy", "find-a-counselor", "my-list",
-         "map", "videos", "handout", "privacy",
+ORDER = ["index", "path", "what-is-fnd", "explain", "episode-plan", "therapy", "find-a-counselor", "my-list", "for-my-counselor",
+         "map", "videos", "therapists", "handout", "privacy",
          "join", "thanks", "clinicians", "listing-thanks", "404"]
 PREVIEW_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'

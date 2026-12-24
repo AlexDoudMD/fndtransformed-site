@@ -12,7 +12,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8770),H); threading.Thread(target=srv.serve_forever,daemon=True).start()
 U='http://127.0.0.1:8770/'
-PAGES=['','path','what-is-fnd','explain','episode-plan','therapy','find-a-counselor','my-list','map','videos','handout','privacy','join','clinicians','thanks','listing-thanks']
+PAGES=['','path','what-is-fnd','explain','episode-plan','therapy','find-a-counselor','my-list','map','videos','handout','privacy','therapists','for-my-counselor','join','clinicians','thanks','listing-thanks']
 async def main():
     async with async_playwright() as pw:
         b=await pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
