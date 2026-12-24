@@ -277,3 +277,6 @@ fieldset.pick legend { font-weight: 700; padding: 0; }
 }
 
 main p a, main li a { overflow-wrap: anywhere; }
+
+.form-privacy { margin: 1.5rem 0 0; }
+.form-privacy + button[type=submit] { margin-top: 0.9rem; }
