@@ -195,3 +195,33 @@ th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.75rem 0.55rem
   .site-nav { gap: 0 1.1rem; font-size: 0.97rem; padding-bottom: 0.3rem; }
   .site-nav a { padding: 0.25rem 0 0.3rem; }
 }
+
+/* Comfort tools: bad-day mode and listen */
+.comfort { flex-basis: 100%; order: -1; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.5rem; padding-bottom: 0.5rem; }
+.comfort button { font: inherit; font-size: 0.92rem; font-weight: 700; line-height: 1.2; cursor: pointer; color: var(--accent); background: transparent;
+  border: 1.5px solid var(--line); border-radius: 999px; padding: 0.4rem 0.85rem; min-height: 2.5rem; }
+.comfort button:hover { background: var(--tint); color: var(--accent-strong); }
+.comfort button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+:root[data-calm] { --paper: #ece7dc; --surface: #f4f0e7; --tint: #e0dac9; --ink: #2a2925; --muted: #55524a; --line: #cdc6b5; --measure: 34rem; }
+@media (prefers-color-scheme: dark) {
+  :root[data-calm]:not([data-theme="light"]) { --paper: #1a1915; --surface: #22211c; --tint: #2b2922; --ink: #d9d4c7; --muted: #a8a294; --line: #3b392f; }
+}
+:root[data-calm] { scroll-behavior: auto; }
+:root[data-calm] body { font-size: 1.32rem; line-height: 1.8; }
+:root[data-calm] p, :root[data-calm] li { margin-bottom: 1.4rem; }
+:root[data-calm] h2 { margin-top: 4rem; }
+:root[data-calm] .lead { font-size: 1.45rem; }
+:root[data-calm] .small, :root[data-calm] .path .time { font-size: 1.1rem; }
+:root[data-calm] .site-nav { font-size: 1.1rem; }
+:root[data-calm] .calm-hide, :root[data-calm] .sources { display: none; }
+:root[data-calm] * { animation: none !important; transition: none !important; }
+
+/* Your path: ticks and progress */
+.tick { display: inline-flex; align-items: center; gap: 0.7rem; font-weight: 700; cursor: pointer; padding: 0.55rem 0.9rem 0.55rem 0.7rem; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); min-height: 3rem; }
+.tick input { width: 1.5rem; height: 1.5rem; accent-color: var(--accent); margin: 0; }
+.track > li.done::before { content: "\2713"; background: var(--accent); color: var(--on-accent); }
+.track > li.done h3 { color: var(--muted); }
+.path-status { font-weight: 700; color: var(--accent); min-height: 1.6em; }
+.path-done, .resume { background: var(--tint); border-radius: 10px; padding: 0.9rem 1.1rem; max-width: var(--measure); }
+.resume { margin-top: 1.5rem; }
