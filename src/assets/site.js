@@ -149,14 +149,18 @@
   }
 
   // ---- Search by ZIP code: opens Psychology Today already filtered to CBT ----
-  var zipForm = document.querySelector('[data-zip]');
-  if (zipForm) zipForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var input = zipForm.querySelector('input'), msg = zipForm.querySelector('[data-zip-msg]');
-    var zip = (input.value || '').trim();
-    if (!/^\d{5}$/.test(zip)) { msg.textContent = 'Enter a 5-digit ZIP code.'; input.focus(); return; }
-    msg.textContent = '';
-    window.open('https://www.psychologytoday.com/us/therapists/' + zip + '?category=cognitive-behavioral-cbt', '_blank', 'noopener');
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-zip]'), function (zipForm) {
+    zipForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = zipForm.querySelector('input'), msg = zipForm.querySelector('[data-zip-msg]');
+      var zip = (input.value || '').trim();
+      if (!/^\d{5}$/.test(zip)) { msg.textContent = 'Enter a 5-digit ZIP code.'; input.focus(); return; }
+      msg.textContent = '';
+      var url = zipForm.getAttribute('data-zip') === 'psychiatrists'
+        ? 'https://www.psychologytoday.com/us/psychiatrists/' + zip
+        : 'https://www.psychologytoday.com/us/therapists/' + zip + '?category=cognitive-behavioral-cbt';
+      window.open(url, '_blank', 'noopener');
+    });
   });
 
   // Video slots: paste a YouTube video id into data-youtube="" and the player appears.

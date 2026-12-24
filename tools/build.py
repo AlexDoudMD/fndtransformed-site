@@ -20,7 +20,7 @@ NAV = [("what-is-fnd", "What FND is"), ("therapy", "Why therapy helps"),
 CALM_BOOT = "<script>try{if(localStorage.getItem('fnd-calm')==='1')document.documentElement.setAttribute('data-calm','')}catch(e){}</script>"
 BYLINE = {"what-is-fnd", "therapy", "find-a-counselor"}
 UPDATED, UPDATED_TEXT = "2026-12-24", "December 2026"
-ORDER = ["index", "path", "what-is-fnd", "explain", "episode-plan", "therapy", "find-a-counselor", "my-list", "for-my-counselor",
+ORDER = ["index", "path", "care-team", "what-is-fnd", "explain", "episode-plan", "therapy", "find-a-counselor", "my-list", "for-my-counselor",
          "map", "videos", "therapists", "handout", "privacy",
          "join", "thanks", "clinicians", "listing-thanks", "404"]
 PREVIEW_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -162,7 +162,7 @@ def header(current, href):
 def footer(href):
     links = "".join(f'<a href="{href(s)}">{label}</a>' for s, label in NAV)
     return (f'<footer class="site-foot"><div class="in"><nav aria-label="Footer">'
-            f'<a href="{href("index")}">Home</a><a href="{href("path")}">Your path</a>{links}'
+            f'<a href="{href("index")}">Home</a><a href="{href("path")}">Your path</a><a href="{href("care-team")}">Care team</a>{links}'
             f'<a href="{href("explain")}">Explain it</a><a href="{href("episode-plan")}">Episode plan</a>'
             f'<a href="{href("my-list")}">My counselor list</a><a href="{href("privacy")}">Privacy</a></nav><p>{FOOT_TEXT}</p>'
             f'<p>FND Transformed is an independent project by Alex Doud, MD. '
