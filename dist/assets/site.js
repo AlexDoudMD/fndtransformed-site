@@ -108,7 +108,9 @@
   }
 
   // ---- Checklists (for example the residents' modules): ticks saved on this device ----
-  Array.prototype.forEach.call(document.querySelectorAll('[data-checklist]'), function (box) {
+  function initChecklists() { Array.prototype.forEach.call(document.querySelectorAll('[data-checklist]'), function (box) {
+    if (box.getAttribute('data-bound')) return;
+    box.setAttribute('data-bound', '1');
     var key = 'fnd-check-' + box.getAttribute('data-checklist');
     var boxes = box.querySelectorAll('[data-check]');
     var statusEl = document.querySelector('[data-checklist-status]'), doneEl = document.querySelector('[data-checklist-done]'), resetBtn = document.querySelector('[data-checklist-reset]');
@@ -134,7 +136,39 @@
     });
     if (resetBtn) resetBtn.addEventListener('click', function () { set(key, '[]'); paint(); });
     paint();
-  });
+  }); }
+  initChecklists();
+
+  // ---- Access-code gate: the page ships encrypted and is unlocked in the browser ----
+  var gate = document.querySelector('[data-gate]');
+  if (gate && window.crypto && crypto.subtle) {
+    var gForm = gate.querySelector('[data-gate-form]'), gMsg = gate.querySelector('[data-gate-msg]'), gOut = document.querySelector('[data-gate-out]');
+    var gData = JSON.parse(gate.querySelector('[data-gate-data]').textContent);
+    var b64 = function (t) { var bin = atob(t), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; };
+    var unlock = function (code, quiet) {
+      code = (code || '').trim().toLowerCase();
+      if (!code) return;
+      var enc = new TextEncoder();
+      crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(gData.s), iterations: 200000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      }).then(function (key) {
+        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(gData.i) }, key, b64(gData.c));
+      }).then(function (plain) {
+        gOut.innerHTML = new TextDecoder().decode(plain);
+        gOut.hidden = false;
+        gate.hidden = true;
+        set('fnd-res-code', code);
+        initChecklists();
+      }).catch(function () {
+        if (!quiet) gMsg.textContent = 'That code did not work. Check it and try again.';
+      });
+    };
+    gForm.addEventListener('submit', function (e) { e.preventDefault(); gMsg.textContent = ''; unlock(document.getElementById('gate-code').value, false); });
+    var savedCode = get('fnd-res-code');
+    if (savedCode) unlock(savedCode, true);
+  } else if (gate) {
+    gate.querySelector('[data-gate-msg]').textContent = 'This browser cannot open this section. Try a current version of Safari, Chrome, Firefox or Edge.';
+  }
 
   // ---- Your path: ticks saved on this device ----
   var STEPS = ['understand', 'tell', 'shortlist', 'contact', 'book'];

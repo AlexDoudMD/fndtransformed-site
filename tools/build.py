@@ -71,6 +71,33 @@ def load_pages():
     return pages
 
 
+def gated(p, body):
+    """Encrypt a page body with the shared access code so the published file holds only ciphertext."""
+    if not p.get("gate"):
+        return body
+    import base64, hashlib
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    code = (ROOT / "RESIDENTS-ACCESS-CODE.txt").read_text().strip().lower()
+    salt = hashlib.sha256(("fnd-salt:" + code).encode()).digest()[:16]
+    key = hashlib.pbkdf2_hmac("sha256", code.encode(), salt, 200000, 32)
+    iv = hashlib.sha256(body.encode() + key).digest()[:12]
+    ct = AESGCM(key).encrypt(iv, body.encode(), None)
+    data = json.dumps({k: base64.b64encode(v).decode() for k, v in (("s", salt), ("i", iv), ("c", ct))})
+    return f'''<div class="col" data-gate>
+  <p class="eyebrow">For residents and students</p>
+  <h1>FND for residents</h1>
+  <p class="lead">This section is for clinicians in training. Enter the access code you were given.</p>
+  <form class="zip" data-gate-form novalidate>
+    <label for="gate-code">Access code</label>
+    <div class="zip-row"><input type="text" id="gate-code" autocomplete="off" autocapitalize="none" spellcheck="false" style="max-width:18rem"> <button class="btn" type="submit">Open</button></div>
+    <p class="small" data-gate-msg aria-live="polite"></p>
+  </form>
+  <p class="small">Looking for patient information? <a href="{"#home" if p.get("_preview") else "/"}">Start here</a>.</p>
+  <script type="application/json" data-gate-data>{data}</script>
+</div>
+<div data-gate-out hidden></div>'''
+
+
 def qr_svg(url):
     """QR code as inline SVG, drawn at build time so the page calls no outside service."""
     import qrcode
@@ -224,7 +251,7 @@ def build_dist(pages):
 <body>
 {header(p["nav"], href)}
 <main id="main">
-{p["body"]}</main>
+{gated(p, p["body"])}</main>
 {footer(href)}
 <script src="/assets/site.js"></script>{extra_body}
 </body>
@@ -295,7 +322,7 @@ def build_preview(pages):
         p = pages[slug]
         sid = ids.get(slug, slug)
         sections.append(f'<section class="page" id="{sid}" data-nav="{p["nav"]}" '
-                        f'data-title="{html.escape(p["title"], quote=True)}" hidden>\n{relink(p["body"])}</section>')
+                        f'data-title="{html.escape(p["title"], quote=True)}" hidden>\n{gated(dict(p, _preview=True), relink(p["body"]))}</section>')
     leaflet_css = re.sub(r"url\(images/[^)]+\)", "none", (LEAFLET / "leaflet.css").read_text())
     data = {"counselors": json.loads((SRC / "assets" / "counselors.json").read_text()),
             "counties": json.loads((SRC / "assets" / "wa-counties.json").read_text())}
