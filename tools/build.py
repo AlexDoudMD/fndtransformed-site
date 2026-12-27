@@ -21,7 +21,7 @@ JS_BOOT = "<script>document.documentElement.classList.add('js')</script>"   # le
 BYLINE = {"what-is-fnd", "therapy", "find-a-counselor"}
 UPDATED, UPDATED_TEXT = "2026-12-24", "December 2026"
 ORDER = ["index", "path", "care-team", "what-is-fnd", "explain", "episode-plan", "breathe", "therapy", "find-a-counselor", "my-list", "for-my-counselor",
-         "map", "videos", "therapists", "ed", "signs", "handout", "privacy",
+         "map", "videos", "therapists", "ed", "signs", "residents", "handout", "privacy",
          "join", "thanks", "clinicians", "listing-thanks", "404"]
 PREVIEW_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'

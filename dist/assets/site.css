@@ -222,6 +222,14 @@ th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.75rem 0.55rem
   .js .site-nav a { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
 }
 
+/* Residents' modules */
+.modules { display: grid; gap: 1.25rem; max-width: 46rem; }
+.module h2 { margin: 0 0 0.3rem; font-size: 1.35rem; }
+.module .tick { display: flex; align-items: flex-start; margin-top: 0.6rem; font-weight: 400; }
+.module .tick input { flex: none; margin-top: 0.2rem; }
+.module.done { border-color: var(--accent); }
+.module.done h2::after { content: " \2713"; color: var(--accent); }
+
 /* Your path: ticks and progress */
 .tick { display: inline-flex; align-items: center; gap: 0.7rem; font-weight: 700; cursor: pointer; padding: 0.55rem 0.9rem 0.55rem 0.7rem; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); min-height: 3rem; }
 .tick input { width: 1.5rem; height: 1.5rem; accent-color: var(--accent); margin: 0; }
