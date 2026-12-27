@@ -18,15 +18,19 @@ description: A short guide for emergency physicians: how to name functional neur
   </ol>
 
   <h2>What to say</h2>
+  <p>Use this when your exam shows positive signs of FND and the emergencies you were worried about are ruled out or treated. Normal tests alone are not enough, and no single sign settles it. <a href="/signs">A short outline of the positive signs</a>.</p>
   <div class="script" id="ed-say">
-    <p>"You have a condition called functional neurological disorder, or FND."</p>
-    <p>"Your tests came back normal. That is useful. It tells us the structure of your brain and nerves is intact, and it helps establish this diagnosis."</p>
+    <p data-when="confirmed"><strong>If neurology has confirmed it:</strong> <span data-line>"You have a condition called functional neurological disorder, or FND."</span></p>
+    <p data-when="unconfirmed"><strong>If neurology has not confirmed it:</strong> <span data-line>"I think you have a condition called functional neurological disorder, or FND. I want a neurologist to confirm it."</span></p>
+    <p><span data-line>"I saw signs on your exam that point to FND."</span> Show the patient the sign if you can.</p>
+    <p>"Your tests came back normal. That is useful. It fits with what I saw, and it helps establish this diagnosis."</p>
     <p>"FND is common and well recognized. It is not a mystery."</p>
     <p>"Your symptoms are real, and you are not doing this on purpose."</p>
     <p>"It is treatable. I am referring you for treatment of FND."</p>
-    <button class="copy" type="button" data-copy="ed-say">Copy these lines</button>
+    <p>"Get any new or different symptom checked. FND does not protect you from other medical problems."</p>
+    <button class="copy" type="button" data-copy="ed-say" data-copy-when="confirmed">Copy if confirmed</button>
+    <button class="copy" type="button" data-copy="ed-say" data-copy-when="unconfirmed">Copy if not confirmed</button>
   </div>
-  <p>Where you can, show the patient the positive findings on your exam as well. Normal tests and positive signs together make the diagnosis. <a href="/signs">A short outline of the positive signs</a>.</p>
 
   <h2>What to avoid</h2>
   <ul>
@@ -37,18 +41,21 @@ description: A short guide for emergency physicians: how to name functional neur
   </ul>
 
   <h2>Expect that it may not stick</h2>
-  <p>Even when this is explained as well as it can be, patients may misunderstand it, misremember it, or not recall being told at all. That is common with FND, and it is not a failure on your part. In some cases, not taking the diagnosis in can be part of what keeps the symptoms going. It is not deliberate.</p>
+  <p>Even when this is explained as well as it can be, patients may misunderstand it, misremember it, or not recall being told at all. That is common with FND, and it is not a failure on your part.</p>
   <p>So say it, write it in the discharge paperwork, and hand them something to read later.</p>
 
   <h2>What to hand them</h2>
   <p><a class="btn" href="/handout">Print the one-page handout with a QR code</a></p>
   <p>Or paste this into the after-visit summary:</p>
   <div class="script" id="ed-avs">
-    <p>You were diagnosed with functional neurological disorder (FND). FND is real, it is common, and it can get better with treatment.</p>
-    <p>A free step-by-step guide to what to do next, written by a neurologist, is at fndtransformed.org/path. It explains the diagnosis and shows how to build a care team: a counselor, a psychiatrist who can prescribe, and a physical or occupational therapist if movement symptoms continue.</p>
-    <button class="copy" type="button" data-copy="ed-avs">Copy this text</button>
+    <p data-when="confirmed"><strong>If neurology has confirmed it:</strong> <span data-line>You were diagnosed with functional neurological disorder (FND). FND is real, it is common, and it can get better with treatment.</span></p>
+    <p data-when="unconfirmed"><strong>If neurology has not confirmed it:</strong> <span data-line>You were diagnosed with probable functional neurological disorder (FND). A neurologist will confirm it. FND is real, it is common, and it can get better with treatment.</span></p>
+    <p>A free step-by-step guide to what to do next, written by a neurologist, is at fndtransformed.org/path. It explains the diagnosis and shows how to build a care team: a counselor, a psychiatrist who can prescribe, and a physical or occupational therapist for weakness, tremor, or trouble walking.</p>
+    <p>FND does not protect you from other medical problems. Call 911 for new weakness or numbness, trouble speaking or seeing, confusion, a sudden severe headache, trouble breathing, a serious injury, or a seizure that lasts more than 5 minutes. If your neurologist has given you a different plan for seizures, follow that plan.</p>
+    <button class="copy" type="button" data-copy="ed-avs" data-copy-when="confirmed">Copy if confirmed</button>
+    <button class="copy" type="button" data-copy="ed-avs" data-copy-when="unconfirmed">Copy if not confirmed</button>
   </div>
 
   <h2>Who they are being referred to</h2>
-  <p>A counselor, a psychiatrist who can prescribe, and a physical or occupational therapist when movement symptoms persist. <a href="/care-team">The care team page</a> explains each role to the patient.</p>
+  <p>Neurology, if a neurologist has not confirmed the diagnosis. Also a counselor, a psychiatrist who can prescribe, and a physical or occupational therapist for weakness, tremor, or trouble walking. These referrals do not have to wait for the neurology visit. <a href="/care-team">The care team page</a> explains each role to the patient.</p>
 </div>

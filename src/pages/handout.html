@@ -11,9 +11,12 @@ description: A one-page printable handout for clinics to give people newly diagn
   <div class="btn-row"><button class="btn" type="button" onclick="window.print()">Print the handout</button></div>
   <h2>After-visit text</h2>
   <div class="script" id="avs">
-    <p>You were diagnosed with functional neurological disorder (FND). FND is real, it is common, and it can get better with treatment.</p>
-    <p>A free step-by-step guide to what to do next, written by a neurologist, is at fndtransformed.org/path. It explains the diagnosis and shows how to build a care team: a counselor, a psychiatrist who can prescribe, and a physical or occupational therapist if movement symptoms continue.</p>
-    <button class="copy" type="button" data-copy="avs">Copy this text</button>
+    <p data-when="confirmed"><strong>If neurology has confirmed it:</strong> <span data-line>You were diagnosed with functional neurological disorder (FND). FND is real, it is common, and it can get better with treatment.</span></p>
+    <p data-when="unconfirmed"><strong>If neurology has not confirmed it:</strong> <span data-line>You were diagnosed with probable functional neurological disorder (FND). A neurologist will confirm it. FND is real, it is common, and it can get better with treatment.</span></p>
+    <p>A free step-by-step guide to what to do next, written by a neurologist, is at fndtransformed.org/path. It explains the diagnosis and shows how to build a care team: a counselor, a psychiatrist who can prescribe, and a physical or occupational therapist for weakness, tremor, or trouble walking.</p>
+    <p>FND does not protect you from other medical problems. Call 911 for new weakness or numbness, trouble speaking or seeing, confusion, a sudden severe headache, trouble breathing, a serious injury, or a seizure that lasts more than 5 minutes. If your neurologist has given you a different plan for seizures, follow that plan.</p>
+    <button class="copy" type="button" data-copy="avs" data-copy-when="confirmed">Copy if confirmed</button>
+    <button class="copy" type="button" data-copy="avs" data-copy-when="unconfirmed">Copy if not confirmed</button>
   </div>
   <h2>The handout</h2>
 </div>
@@ -36,5 +39,6 @@ description: A one-page printable handout for clinics to give people newly diagn
     <li>Contact the first three.</li>
     <li>Book the first appointment.</li>
   </ol>
+  <p>Weakness, tremor, or trouble walking? Ask your doctor now about physical or occupational therapy too.</p>
   <p class="handout-foot">FND Transformed is a free, independent site written by a neurologist. It offers general education, not medical advice. In an emergency, call 911. If you are thinking about suicide or are in crisis, call or text 988.</p>
 </div>

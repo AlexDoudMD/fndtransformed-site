@@ -2,15 +2,17 @@
 (function () {
   'use strict';
 
-  // Copy buttons for the call script and email template
+  // Copy buttons for the scripts. Where a script has two versions of a line (data-when), the button's
+  // data-copy-when picks one. data-line marks the words to copy when a paragraph also holds a label or a note.
   document.addEventListener('click', function (e) {
     var btn = e.target.closest && e.target.closest('[data-copy]');
     if (!btn) return;
     var box = document.getElementById(btn.getAttribute('data-copy'));
     if (!box) return;
+    var when = btn.getAttribute('data-copy-when');
     var text = Array.prototype.filter.call(box.querySelectorAll('p'), function (p) {
-      return p.offsetParent !== null;
-    }).map(function (p) { return p.innerText.trim(); }).filter(Boolean).join('\n\n');
+      return p.offsetParent !== null && (!p.hasAttribute('data-when') || p.getAttribute('data-when') === when);
+    }).map(function (p) { return (p.querySelector('[data-line]') || p).innerText.trim(); }).filter(Boolean).join('\n\n');
     var label = btn.textContent;
     function done(ok) {
       btn.textContent = ok ? 'Copied' : 'Select the text and copy it';
