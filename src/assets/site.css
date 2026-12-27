@@ -78,6 +78,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .btn.quiet { background: transparent; color: var(--accent); }
 .btn.quiet:hover { background: var(--tint); color: var(--accent-strong); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.4rem 0; }
+p > .btn { margin: 0.3rem 0.4rem 0.3rem 0; }
 
 /* The path: numbered steps from diagnosis to first appointment */
 .path { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 0; counter-reset: step; max-width: 46rem; }
@@ -202,12 +203,24 @@ th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.75rem 0.55rem
   .site-nav a { padding: 0.25rem 0 0.3rem; }
 }
 
-/* Listen button */
-.comfort { flex-basis: 100%; order: -1; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.5rem; padding-bottom: 0.5rem; }
-.comfort button { font: inherit; font-size: 0.92rem; font-weight: 700; line-height: 1.2; cursor: pointer; color: var(--accent); background: transparent;
+/* Listen button, and the menu button that phones get */
+.comfort { margin-left: auto; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.5rem; padding-bottom: 0.5rem; }
+.site-head nav { flex-basis: 100%; }
+.menu-btn { display: none; }
+.comfort button, .menu-btn { font: inherit; font-size: 0.92rem; font-weight: 700; line-height: 1.2; cursor: pointer; color: var(--accent); background: transparent;
   border: 1.5px solid var(--line); border-radius: 999px; padding: 0.4rem 0.85rem; min-height: 2.5rem; }
-.comfort button:hover { background: var(--tint); color: var(--accent-strong); }
-.comfort button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.comfort button:hover, .menu-btn:hover { background: var(--tint); color: var(--accent-strong); }
+.comfort button[aria-pressed="true"], .menu-btn[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+@media (max-width: 40rem) {
+  .site-head .in { align-items: center; padding-bottom: 0.5rem; }
+  .brand { padding-bottom: 0; }
+  .js .menu-btn { display: block; margin-left: auto; }
+  .js .site-head nav { display: none; order: 2; }
+  .js .site-head nav.open { display: block; }
+  .comfort { order: 3; padding-bottom: 0; }
+  .js .site-nav { display: block; padding: 0.25rem 0; font-size: 1.05rem; }
+  .js .site-nav a { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+}
 
 /* Your path: ticks and progress */
 .tick { display: inline-flex; align-items: center; gap: 0.7rem; font-weight: 700; cursor: pointer; padding: 0.55rem 0.9rem 0.55rem 0.7rem; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); min-height: 3rem; }

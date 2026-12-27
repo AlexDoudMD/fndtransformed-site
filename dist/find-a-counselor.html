@@ -20,21 +20,17 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 
 </head>
 <body>
-<a class="skip" href="#main">Skip to the page content</a><header class="site-head"><div class="in"><a class="brand" href="/">FND Transformed</a><div class="comfort"><button type="button" data-listen hidden>Listen to this page</button></div><nav aria-label="Main"><ul class="site-nav"><li><a href="/what-is-fnd" data-nav="what-is-fnd">What FND is</a></li><li><a href="/therapy" data-nav="therapy">Why therapy helps</a></li><li><a href="/find-a-counselor" aria-current="page" data-nav="find-a-counselor">Find a counselor</a></li><li><a href="/map" data-nav="map">Counselor map</a></li><li><a href="/videos" data-nav="videos">Videos</a></li><li><a href="/join" data-nav="join">Peer group</a></li><li><a href="/clinicians" data-nav="clinicians">For clinicians</a></li></ul></nav></div></header>
+<a class="skip" href="#main">Skip to the page content</a><header class="site-head"><div class="in"><a class="brand" href="/">FND Transformed</a><div class="comfort"><button type="button" data-listen hidden>Listen to this page</button></div><button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="site-menu">Menu</button><nav aria-label="Main" id="site-menu"><ul class="site-nav"><li><a href="/path" data-nav="path">Your path</a></li><li><a href="/what-is-fnd" data-nav="what-is-fnd">What FND is</a></li><li><a href="/therapy" data-nav="therapy">Why therapy helps</a></li><li><a href="/find-a-counselor" aria-current="page" data-nav="find-a-counselor">Find a counselor</a></li><li><a href="/map" data-nav="map">Counselor map</a></li><li><a href="/care-team" data-nav="care-team">Care team</a></li><li><a href="/join" data-nav="join">Peer group</a></li><li><a href="/clinicians" data-nav="clinicians">For clinicians</a></li></ul></nav></div></header>
 <main id="main">
 <div class="col">
-  <p class="eyebrow">Step 3 of 4</p>
   <h1>Find a counselor who takes your insurance</h1>
   <p class="small byline">By Alex Doud, MD, neurologist. Updated December 2026.</p>
   <p class="lead">This is the step where most people get stuck. It comes down to two questions: who near me offers CBT, and which of them take my insurance?</p>
   <p>The fastest free tool for answering both is Psychology Today, an online directory where therapists list their location, their training, and the insurance they accept.</p>
-</div>
-
-<div class="video col" data-video="find-counselor" data-youtube="">
-  <div class="frame"><p><span class="pill warn">Video coming soon</span><br>Finding a CBT counselor with Psychology Today</p></div>
 </div>
 
 <div class="col">
@@ -129,7 +125,7 @@
   <h3>"I have not heard back from anyone."</h3>
   <p>That is common, and it is not about you. Give it three business days, then try the next few names. This is the reason for the long list.</p>
   <h3>"They have never heard of FND."</h3>
-  <p>That is okay. You are looking for someone skilled in CBT who is willing to learn. Tell them your doctor recommended CBT for FND, and offer them the <a href="/clinicians">page for clinicians</a>.</p>
+  <p>That is okay. You are looking for someone skilled in CBT who is willing to learn. Tell them your doctor recommended CBT for FND, and offer them the <a href="/therapists">ten-minute primer for therapists</a> or <a href="/for-my-counselor">the note you can print</a>.</p>
   <h3>"I am not sure what my plan covers."</h3>
   <p>Call the member number on the back of your insurance card and ask about outpatient mental health benefits. Your plan also has its own directory of counselors, which you can check against your shortlist.</p>
   <h3>"I do not have insurance, or nobody takes mine."</h3>
@@ -143,19 +139,19 @@
 
   <div class="next">
     <p><strong>Next:</strong> you do not have to do this alone.</p>
-    <a class="btn" href="/join">Step 4: Join the peer group</a>
+    <a class="btn" href="/join">Join the peer group</a>
   </div>
 
   <div class="sources">
     <h2>Sources</h2>
     <ul>
       <li><a href="https://www.psychologytoday.com/us/therapists" rel="noopener">Find a Therapist</a>, Psychology Today</li>
-      <li><a href="https://www.doh.wa.gov/ForPublicHealthandHealthcareProviders/Telehealth/TelehealthinWashington">Telehealth in Washington</a>, Washington State Department of Health</li>
+      <li><a href="https://doh.wa.gov/public-health-provider-resources/telehealth/telehealth-resources" rel="noopener">Telehealth Resources</a>, Washington State Department of Health</li>
     </ul>
   </div>
 </div>
 </main>
-<footer class="site-foot"><div class="in"><nav aria-label="Footer"><a href="/">Home</a><a href="/path">Your path</a><a href="/care-team">Care team</a><a href="/what-is-fnd">What FND is</a><a href="/therapy">Why therapy helps</a><a href="/find-a-counselor">Find a counselor</a><a href="/map">Counselor map</a><a href="/videos">Videos</a><a href="/join">Peer group</a><a href="/clinicians">For clinicians</a><a href="/explain">Explain it</a><a href="/episode-plan">Episode plan</a><a href="/my-list">My counselor list</a><a href="/breathe">Breathing exercise</a><a href="/privacy">Privacy</a></nav><p>This site offers general education and is not medical advice or a substitute for care from your own clinician. If you are having a medical emergency, call 911. If you are thinking about suicide or are in emotional crisis, call or text 988.</p><p>FND Transformed is an independent project by Alex Doud, MD. A listing on this site is not an endorsement.</p></div></footer>
+<footer class="site-foot"><div class="in"><nav aria-label="Footer"><a href="/">Home</a><a href="/path">Your path</a><a href="/what-is-fnd">What FND is</a><a href="/therapy">Why therapy helps</a><a href="/find-a-counselor">Find a counselor</a><a href="/map">Counselor map</a><a href="/care-team">Care team</a><a href="/join">Peer group</a><a href="/clinicians">For clinicians</a><a href="/explain">Explain it</a><a href="/episode-plan">Episode plan</a><a href="/my-list">My counselor list</a><a href="/breathe">Breathing exercise</a><a href="/ed">ED guide</a><a href="/privacy">Privacy</a></nav><p>This site offers general education and is not medical advice or a substitute for care from your own clinician. If you are having a medical emergency, call 911. If you are thinking about suicide or are in emotional crisis, call or text 988.</p><p>FND Transformed is an independent project by Alex Doud, MD. A listing on this site is not an endorsement.</p></div></footer>
 <script src="/assets/site.js"></script>
 </body>
 </html>

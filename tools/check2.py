@@ -12,7 +12,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8770),H); threading.Thread(target=srv.serve_forever,daemon=True).start()
 U='http://127.0.0.1:8770/'
-PAGES=['','path','care-team','what-is-fnd','explain','episode-plan','breathe','therapy','find-a-counselor','my-list','map','videos','handout','privacy','therapists','ed','signs','for-my-counselor','join','clinicians','thanks','listing-thanks']
+PAGES=['','path','care-team','what-is-fnd','explain','episode-plan','breathe','therapy','find-a-counselor','my-list','map','handout','privacy','therapists','ed','signs','for-my-counselor','join','clinicians','thanks','listing-thanks']
 async def main():
     async with async_playwright() as pw:
         b=await pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
@@ -35,7 +35,7 @@ async def main():
             if name=='m':
                 r['fonts']=await pg.evaluate("document.fonts.ready.then(()=>[document.fonts.check('600 20px Fraunces'),document.fonts.check('400 18px \"Atkinson Hyperlegible Next\"'),document.fonts.check('700 18px \"Atkinson Hyperlegible Next\"')])")
                 await pg.goto(U+'map'); await pg.wait_for_timeout(700)
-                r['map']=[await pg.inner_text('#p-count'), await pg.locator('.leaflet-marker-icon.pin').count(), await pg.locator('.practice .unconf').count(), await pg.locator('.practice .unconf a').first.get_attribute('href')]
+                r['map']=[await pg.inner_text('#p-count'), await pg.locator('.leaflet-marker-icon.pin').count(), await pg.locator('.practice .unconf').count()]
                 # explain
                 await pg.goto(U+'explain')
                 await pg.fill('#e-them','Dana'); await pg.fill('#e-me','Sam'); await pg.fill('#e-help','A quiet desk.\nShort breaks.')

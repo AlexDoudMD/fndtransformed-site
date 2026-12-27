@@ -53,9 +53,7 @@
     var note = [p.cbtNote, p.note].filter(Boolean).join('. ').replace(/\.\./g, '.');
     if (note) box.appendChild(el('p', 'pnote', note));
     if (!p.confirmed) {
-      var un = el('p', 'unconf', 'Not yet confirmed by this practice. Is it yours? ');
-      un.appendChild(link(window.FND_PREVIEW ? '#get-listed' : '/clinicians#get-listed', 'Confirm or remove it'));
-      box.appendChild(un);
+      box.appendChild(el('p', 'unconf', 'Not yet confirmed by this practice.'));
     }
     li.appendChild(box);
     return li;

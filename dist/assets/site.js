@@ -31,6 +31,17 @@
   // The site used to have a display setting saved under this name. Clear it for anyone who still has it.
   try { localStorage.removeItem('fnd-calm'); } catch (e) {}
 
+  // ---- Menu: folded behind one button on phones. Without this script the menu simply stays open. ----
+  var menuBtn = document.querySelector('[data-menu]'), menu = document.getElementById('site-menu');
+  if (menuBtn && menu) {
+    var setMenu = function (open) { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); }
+    });
+  }
+
   // ---- Listen: the browser reads the page aloud. Nothing is sent anywhere. ----
   var listenBtn = document.querySelector('[data-listen]');
   var synth = window.speechSynthesis;

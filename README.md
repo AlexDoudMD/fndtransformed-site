@@ -43,7 +43,7 @@ These are drafts in your voice. Please check:
 
 ## Adding a video
 
-In `src/pages/videos.html` and `src/pages/find-a-counselor.html`, put the YouTube video id between the quotes in `data-youtube=""`, then rebuild. The player replaces the "Coming soon" tile.
+The Videos page is built but hidden (no links to it, and `robots: noindex`) until there is something to watch. When the first video is ready: in `src/pages/videos.html`, put the YouTube video id between the quotes in `data-youtube=""`, set `nav: videos`, remove the `robots` line, add `("videos", "Videos")` back to `NAV` in `tools/build.py`, then rebuild.
 
 ## What changed on /join
 

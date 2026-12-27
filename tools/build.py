@@ -14,9 +14,10 @@ SRC, DIST, PREV = ROOT / "src", ROOT / "dist", ROOT / "preview"
 SITE = "https://fndtransformed.org"
 LEAFLET = ROOT / "tools" / "node_modules" / "leaflet" / "dist"
 
-NAV = [("what-is-fnd", "What FND is"), ("therapy", "Why therapy helps"),
-       ("find-a-counselor", "Find a counselor"), ("map", "Counselor map"),
-       ("videos", "Videos"), ("join", "Peer group"), ("clinicians", "For clinicians")]
+NAV = [("path", "Your path"), ("what-is-fnd", "What FND is"), ("therapy", "Why therapy helps"),
+       ("find-a-counselor", "Find a counselor"), ("map", "Counselor map"), ("care-team", "Care team"),
+       ("join", "Peer group"), ("clinicians", "For clinicians")]
+JS_BOOT = "<script>document.documentElement.classList.add('js')</script>"   # lets the phone menu start folded
 BYLINE = {"what-is-fnd", "therapy", "find-a-counselor"}
 UPDATED, UPDATED_TEXT = "2026-12-24", "December 2026"
 ORDER = ["index", "path", "care-team", "what-is-fnd", "explain", "episode-plan", "breathe", "therapy", "find-a-counselor", "my-list", "for-my-counselor",
@@ -154,15 +155,16 @@ def header(current, href):
     return (f'<a class="skip" href="#main">Skip to the page content</a>'
             f'<header class="site-head"><div class="in"><a class="brand" href="{href("index")}">FND Transformed</a>'
             f'<div class="comfort"><button type="button" data-listen hidden>Listen to this page</button></div>'
-            f'<nav aria-label="Main"><ul class="site-nav">{items}</ul></nav></div></header>')
+            f'<button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="site-menu">Menu</button>'
+            f'<nav aria-label="Main" id="site-menu"><ul class="site-nav">{items}</ul></nav></div></header>')
 
 
 def footer(href):
     links = "".join(f'<a href="{href(s)}">{label}</a>' for s, label in NAV)
     return (f'<footer class="site-foot"><div class="in"><nav aria-label="Footer">'
-            f'<a href="{href("index")}">Home</a><a href="{href("path")}">Your path</a><a href="{href("care-team")}">Care team</a>{links}'
+            f'<a href="{href("index")}">Home</a>{links}'
             f'<a href="{href("explain")}">Explain it</a><a href="{href("episode-plan")}">Episode plan</a>'
-            f'<a href="{href("my-list")}">My counselor list</a><a href="{href("breathe")}">Breathing exercise</a><a href="{href("privacy")}">Privacy</a></nav><p>{FOOT_TEXT}</p>'
+            f'<a href="{href("my-list")}">My counselor list</a><a href="{href("breathe")}">Breathing exercise</a><a href="{href("ed")}">ED guide</a><a href="{href("privacy")}">Privacy</a></nav><p>{FOOT_TEXT}</p>'
             f'<p>FND Transformed is an independent project by Alex Doud, MD. '
             f'A listing on this site is not an endorsement.</p></div></footer>')
 
@@ -218,6 +220,7 @@ def build_dist(pages):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {FONTS}
 <link rel="stylesheet" href="/assets/site.css">
+{JS_BOOT}
 {extra_head}
 </head>
 <body>
@@ -311,6 +314,7 @@ def build_preview(pages):
 {re.sub(r"/\*fonts\*/.*?/\*endfonts\*/", "", (SRC / "assets" / "site.css").read_text(), flags=re.S)}
 {leaflet_css}
 </style>
+{JS_BOOT}
 </head>
 <body>
 {header("home", href)}
