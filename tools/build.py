@@ -20,7 +20,7 @@ NAV = [("what-is-fnd", "What FND is"), ("therapy", "Why therapy helps"),
 CALM_BOOT = "<script>try{if(localStorage.getItem('fnd-calm')==='1')document.documentElement.setAttribute('data-calm','')}catch(e){}</script>"
 BYLINE = {"what-is-fnd", "therapy", "find-a-counselor"}
 UPDATED, UPDATED_TEXT = "2026-12-24", "December 2026"
-ORDER = ["index", "path", "care-team", "what-is-fnd", "explain", "episode-plan", "therapy", "find-a-counselor", "my-list", "for-my-counselor",
+ORDER = ["index", "path", "care-team", "what-is-fnd", "explain", "episode-plan", "breathe", "therapy", "find-a-counselor", "my-list", "for-my-counselor",
          "map", "videos", "therapists", "ed", "signs", "handout", "privacy",
          "join", "thanks", "clinicians", "listing-thanks", "404"]
 PREVIEW_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -164,7 +164,7 @@ def footer(href):
     return (f'<footer class="site-foot"><div class="in"><nav aria-label="Footer">'
             f'<a href="{href("index")}">Home</a><a href="{href("path")}">Your path</a><a href="{href("care-team")}">Care team</a>{links}'
             f'<a href="{href("explain")}">Explain it</a><a href="{href("episode-plan")}">Episode plan</a>'
-            f'<a href="{href("my-list")}">My counselor list</a><a href="{href("privacy")}">Privacy</a></nav><p>{FOOT_TEXT}</p>'
+            f'<a href="{href("my-list")}">My counselor list</a><a href="{href("breathe")}">Breathing exercise</a><a href="{href("privacy")}">Privacy</a></nav><p>{FOOT_TEXT}</p>'
             f'<p>FND Transformed is an independent project by Alex Doud, MD. '
             f'A listing on this site is not an endorsement.</p></div></footer>')
 
@@ -173,7 +173,7 @@ def build_dist(pages):
     if DIST.exists():
         shutil.rmtree(DIST)
     (DIST / "assets").mkdir(parents=True)
-    for name in ("site.css", "site.js", "map.js", "tools.js", "counselors.json", "wa-counties.json"):
+    for name in ("site.css", "site.js", "map.js", "tools.js", "breathe.js", "counselors.json", "wa-counties.json"):
         shutil.copy(SRC / "assets" / name, DIST / "assets" / name)
     shutil.copytree(SRC / "assets" / "fonts", DIST / "assets" / "fonts")
     vend = DIST / "assets" / "vendor" / "leaflet"
@@ -194,6 +194,8 @@ def build_dist(pages):
             extra_body = f'<script src="{cdn}leaflet.js"></script><script src="/assets/map.js"></script>'
         if p.get("scripts") == "tools":
             extra_body = '<script src="/assets/tools.js"></script>'
+        if p.get("scripts") == "breathe":
+            extra_body = '<script src="/assets/breathe.js"></script>'
         robots = f'<meta name="robots" content="{p["robots"]}">' if p.get("robots") else ""
         canon = "" if p.get("robots") else f'<link rel="canonical" href="{SITE}{href(slug)}">'
         doc = f"""<!DOCTYPE html>
@@ -324,6 +326,7 @@ def build_preview(pages):
 <script>{(SRC / "assets" / "site.js").read_text()}</script>
 <script>{(SRC / "assets" / "map.js").read_text()}</script>
 <script>{(SRC / "assets" / "tools.js").read_text()}</script>
+<script>{(SRC / "assets" / "breathe.js").read_text()}</script>
 <script>{ROUTER}</script>
 {HOT}
 </body>

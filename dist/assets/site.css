@@ -280,3 +280,25 @@ main p a, main li a { overflow-wrap: anywhere; }
 
 .form-privacy { margin: 1.5rem 0 0; }
 .form-privacy + button[type=submit] { margin-top: 0.9rem; }
+
+/* Breathe with the lighthouse. The picture is always a night scene, so its colors do not follow the theme. */
+.breathe { max-width: 60rem; margin: 1.75rem 0 0; }
+.b-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #05080c; color: #f1e6cf; }
+.b-stage canvas { display: block; width: 100%; height: 100%; }
+.b-stage.b-press { cursor: pointer; }
+.b-stage.b-press, .b-hold { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.b-phase { position: absolute; left: 0; bottom: 0; padding: 2.5rem 3rem 0.9rem 1.25rem; pointer-events: none; font-family: var(--display); font-weight: 600; font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1; background: radial-gradient(ellipse at 0% 100%, rgba(5, 8, 12, 0.85) 35%, rgba(5, 8, 12, 0) 72%); }
+.b-num { display: inline-block; min-width: 1.4em; margin-left: 0.2em; color: #ffd9a0; font-family: var(--body); font-weight: 700; }
+.b-guide { position: absolute; right: 0.75rem; top: 0.75rem; width: clamp(6.5rem, 15vw, 9rem); aspect-ratio: 1; pointer-events: none; background: rgba(5, 8, 12, 0.6); border-radius: 10px; }
+.b-guide text { font-family: var(--body); font-size: 11px; fill: #c9bda6; }
+.b-guide text.on { font-weight: 700; fill: #ffd9a0; }
+.breathe .btn-row { margin: 1rem 0; }
+.b-hold { display: block; width: 100%; max-width: 26rem; min-height: 4.5rem; margin: 0 0 0.75rem; }
+.b-hold.on { background: var(--accent-strong); border-color: var(--accent-strong); }
+.b-log { max-width: var(--measure); margin: 1rem 0 1.25rem; padding: 0.7rem 0.9rem 0.8rem; border-radius: 10px; background: #0c1116; color: #f1e6cf; font-size: 0.95rem; }
+.b-log canvas { display: block; width: 100%; height: 4.6rem; margin-top: 0.5rem; }
+.b-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; }
+.b-opts label { margin-top: 0; }
+.b-opts input[type=range] { display: block; width: 16rem; max-width: 100%; height: 2.25rem; margin: 0; accent-color: var(--accent); }
+@media (max-width: 40rem) { .b-stage { aspect-ratio: 4 / 5; } }
+@media print { .breathe { display: none; } }

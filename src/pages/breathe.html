@@ -1,0 +1,66 @@
+<!--meta
+slug: breathe
+nav: home
+title: Breathe with the lighthouse: a relaxing box breathing exercise | FND Transformed
+description: A relaxing box breathing exercise. Follow a lighthouse beam, or just the words and numbers, as you breathe in, hold, breathe out, and rest. Free, with no account.
+scripts: breathe
+-->
+<div class="col">
+  <p class="eyebrow">Relaxing exercise</p>
+  <h1>Breathe with the lighthouse</h1>
+  <p class="lead">The light swings out as you breathe in, and comes back as you breathe out. Follow it for as long as you like.</p>
+  <p>Go gently. If holding your breath feels uncomfortable, or you feel lightheaded, stop and breathe normally.</p>
+</div>
+
+<noscript><p class="note">The moving light needs JavaScript. You can still do the exercise by counting: in for 4, hold for 4, out for 4, rest for 4.</p></noscript>
+
+<div class="breathe" data-breathe hidden>
+  <div class="b-stage" data-b-stage>
+    <canvas data-b-canvas role="img" aria-label="A lighthouse at night, seen from above. Its beam swings out across a foggy sea as you breathe in, and swings back as you breathe out."></canvas>
+    <svg class="b-guide" data-b-guide viewBox="0 0 100 100" aria-hidden="true">
+      <rect x="22" y="22" width="56" height="56" rx="8" fill="none" stroke="#f1e6cf" stroke-opacity=".35" stroke-width="1.5"/>
+      <text x="50" y="13" text-anchor="middle" data-b-side="In">In</text>
+      <text x="50" y="13" text-anchor="middle" transform="rotate(90 50 50)" data-b-side="Hold">Hold</text>
+      <text x="50" y="95" text-anchor="middle" data-b-side="Out">Out</text>
+      <text x="50" y="13" text-anchor="middle" transform="rotate(-90 50 50)" data-b-side="Rest">Rest</text>
+      <circle data-b-dot cx="22" cy="22" r="4" fill="#ffd9a0"/>
+    </svg>
+    <div class="b-phase" aria-hidden="true"><span data-b-name>Ready</span> <span class="b-num" data-b-num></span></div>
+  </div>
+  <div class="skip" role="status" data-b-live></div>
+
+  <div class="btn-row">
+    <button class="btn" type="button" data-b-start>Start</button>
+    <button class="btn quiet" type="button" data-b-self aria-pressed="false">Move the light yourself</button>
+  </div>
+
+  <div data-b-selfbox hidden>
+    <button class="btn b-hold" type="button" data-b-hold>Press and hold to breathe in</button>
+    <p class="small">Hold this button, or press on the picture, to swing the light out. Let go to bring it back. On a keyboard, hold the space bar. Stay at either end for as long as you like.</p>
+    <div class="b-log">
+      <div class="b-last" data-b-last>Breathe one full round to see its shape.</div>
+      <canvas data-b-trace role="img" aria-label="A line showing how far the light has swung over your last few breaths."></canvas>
+    </div>
+  </div>
+
+  <div class="b-opts">
+    <div>
+      <label for="b-count">Seconds for each part: <output data-b-out for="b-count">4</output></label>
+      <input type="range" id="b-count" min="3" max="6" step="1" value="4">
+    </div>
+    <label class="check"><input type="checkbox" data-b-move checked> Moving picture</label>
+    <label class="check"><input type="checkbox" data-b-square checked> Square guide</label>
+  </div>
+</div>
+
+<div class="col">
+  <h2 id="how-to-breathe">How to do it</h2>
+  <ol class="steps">
+    <li><strong>Get comfortable, then press Start.</strong> Sit or lie down somewhere you do not need to pay attention to anything else.</li>
+    <li><strong>Follow the four parts.</strong> Breathe in as the light swings out. Hold while it stays there. Breathe out as it swings back. Rest before the next breath.</li>
+    <li><strong>Find a count that feels easy.</strong> Each part lasts 4 seconds to begin with. You can make it 3, 5, or 6.</li>
+    <li><strong>Stop whenever you like.</strong> There is no score to reach and no number of rounds to finish.</li>
+  </ol>
+  <p>It is called box breathing because the four parts are the same length, like the sides of a square.</p>
+  <p>If you would rather not watch something move, turn off "Moving picture". The words and numbers keep the count.</p>
+</div>
