@@ -27,15 +27,11 @@ async def main():
             pg.on('console', lambda m: errs.append((name,m.text)) if m.type=='error' and 'ERR_FAILED' not in m.text else None)
             pg.on('pageerror', lambda e: errs.append((name,str(e))))
             pg.on('response', lambda resp: errs.append((name,'404',resp.url)) if resp.status>=400 else None)
-            for calm in (False, True):
-                for p in PAGES:
-                    await pg.goto(U+p); await pg.wait_for_timeout(600 if p=='map' else 120)
-                    ov=await pg.evaluate('document.documentElement.scrollWidth-document.documentElement.clientWidth')
-                    if ov>0: errs.append((name,p,'calm' if calm else '', 'overflow',ov))
-                    if not calm: await pg.screenshot(path=str(SH/f'{name}-{p or "home"}.png'),full_page=True)
-                if not calm:
-                    await pg.goto(U); await pg.locator('[data-calm-toggle]').click()
-            await pg.goto(U); await pg.locator('[data-calm-toggle]').click()
+            for p in PAGES:
+                await pg.goto(U+p); await pg.wait_for_timeout(600 if p=='map' else 120)
+                ov=await pg.evaluate('document.documentElement.scrollWidth-document.documentElement.clientWidth')
+                if ov>0: errs.append((name,p,'overflow',ov))
+                await pg.screenshot(path=str(SH/f'{name}-{p or "home"}.png'),full_page=True)
             if name=='m':
                 r['fonts']=await pg.evaluate("document.fonts.ready.then(()=>[document.fonts.check('600 20px Fraunces'),document.fonts.check('400 18px \"Atkinson Hyperlegible Next\"'),document.fonts.check('700 18px \"Atkinson Hyperlegible Next\"')])")
                 await pg.goto(U+'map'); await pg.wait_for_timeout(700)

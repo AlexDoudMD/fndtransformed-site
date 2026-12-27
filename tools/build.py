@@ -17,7 +17,6 @@ LEAFLET = ROOT / "tools" / "node_modules" / "leaflet" / "dist"
 NAV = [("what-is-fnd", "What FND is"), ("therapy", "Why therapy helps"),
        ("find-a-counselor", "Find a counselor"), ("map", "Counselor map"),
        ("videos", "Videos"), ("join", "Peer group"), ("clinicians", "For clinicians")]
-CALM_BOOT = "<script>try{if(localStorage.getItem('fnd-calm')==='1')document.documentElement.setAttribute('data-calm','')}catch(e){}</script>"
 BYLINE = {"what-is-fnd", "therapy", "find-a-counselor"}
 UPDATED, UPDATED_TEXT = "2026-12-24", "December 2026"
 ORDER = ["index", "path", "care-team", "what-is-fnd", "explain", "episode-plan", "breathe", "therapy", "find-a-counselor", "my-list", "for-my-counselor",
@@ -154,8 +153,7 @@ def header(current, href):
         for s, label in NAV)
     return (f'<a class="skip" href="#main">Skip to the page content</a>'
             f'<header class="site-head"><div class="in"><a class="brand" href="{href("index")}">FND Transformed</a>'
-            f'<div class="comfort"><button type="button" data-calm-toggle aria-pressed="false">Bad-day mode</button>'
-            f'<button type="button" data-listen hidden>Listen to this page</button></div>'
+            f'<div class="comfort"><button type="button" data-listen hidden>Listen to this page</button></div>'
             f'<nav aria-label="Main"><ul class="site-nav">{items}</ul></nav></div></header>')
 
 
@@ -220,7 +218,6 @@ def build_dist(pages):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {FONTS}
 <link rel="stylesheet" href="/assets/site.css">
-{CALM_BOOT}
 {extra_head}
 </head>
 <body>

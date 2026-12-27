@@ -28,22 +28,8 @@
   function get(k) { try { var v = localStorage.getItem(k); return v === null ? (k in mem ? mem[k] : null) : v; } catch (e) { return k in mem ? mem[k] : null; } }
   function set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} }
 
-  // ---- Bad-day mode: larger type, softer page, fewer things on screen ----
-  var root = document.documentElement;
-  var calmBtn = document.querySelector('[data-calm-toggle]');
-  function paintCalm() {
-    var on = root.hasAttribute('data-calm');
-    if (calmBtn) { calmBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); calmBtn.textContent = on ? 'Bad-day mode: on' : 'Bad-day mode'; }
-  }
-  if (get('fnd-calm') === '1') root.setAttribute('data-calm', '');
-  paintCalm();
-  if (calmBtn) calmBtn.addEventListener('click', function () {
-    var on = !root.hasAttribute('data-calm');
-    if (on) root.setAttribute('data-calm', ''); else root.removeAttribute('data-calm');
-    set('fnd-calm', on ? '1' : '0');
-    paintCalm();
-    if (window.FND_MAP_RESIZE) window.FND_MAP_RESIZE();
-  });
+  // The site used to have a display setting saved under this name. Clear it for anyone who still has it.
+  try { localStorage.removeItem('fnd-calm'); } catch (e) {}
 
   // ---- Listen: the browser reads the page aloud. Nothing is sent anywhere. ----
   var listenBtn = document.querySelector('[data-listen]');

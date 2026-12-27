@@ -312,11 +312,9 @@
   window.addEventListener('blur', () => release());
   document.addEventListener('visibilitychange', () => { release(); if (S.running) awake(!document.hidden); });
 
-  // Start with a still picture for anyone whose device asks for less motion, and in bad-day mode.
-  const less = window.matchMedia('(prefers-reduced-motion: reduce)'), root = document.documentElement;
-  const wantsStill = () => less.matches || root.hasAttribute('data-calm');
+  // Start with a still picture for anyone whose device asks for less motion.
+  const less = window.matchMedia('(prefers-reduced-motion: reduce)');
   new ResizeObserver(resize).observe(stage); resize();
-  if (wantsStill()) setMove(false);
+  if (less.matches) setMove(false);
   if (less.addEventListener) less.addEventListener('change', () => { if (less.matches) setMove(false); });
-  new MutationObserver(() => { if (root.hasAttribute('data-calm') && S.move) setMove(false); }).observe(root, { attributes: true, attributeFilter: ['data-calm'] });
 })();
